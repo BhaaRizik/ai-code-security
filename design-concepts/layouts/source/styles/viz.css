@@ -1,0 +1,78 @@
+/* Diagrams and charts (fragments from tools/gen-viz.mjs, charts/*.js). Tokens only; everything scoped under .vz or .viz-*. */
+.slide [data-step][data-step-out].pa-gone { visibility: hidden !important; }   /* also in overview and presenter copies, where the engine forces every build visible */
+
+/* ---------- SVG vocabulary ---------- */
+.vz { --k: var(--c-ink); --ks: var(--c-surface); display: block; max-width: 100%; height: auto; overflow: visible; font-family: var(--pa-font-body); }
+.vz .is-input, .vz.is-input { --k: var(--c-input); --ks: var(--c-input-soft); }
+.vz .is-program, .vz.is-program { --k: var(--c-program); --ks: var(--c-program-soft); }
+.vz .is-weak, .vz.is-weak { --k: var(--c-weak); --ks: var(--c-weak-soft); }
+.vz .is-checked, .vz.is-checked { --k: var(--c-checked); --ks: var(--c-checked-soft); }
+.vz .is-tests, .vz.is-tests { --k: var(--c-tests); --ks: var(--c-tests-soft); }
+.vz .is-accent, .vz.is-accent { --k: var(--c-accent); --ks: var(--c-accent-soft); }
+.vz text { fill: var(--c-ink); color: var(--c-ink); font-size: 27px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.vz text.vz-h { font: 750 36px var(--pa-font-display); letter-spacing: -.02em; }
+.vz text.vz-b { font-weight: 750; } .vz text.vz-s { font-size: 24px; }
+.vz text.vz-m { font-family: var(--pa-font-mono); font-size: 26px; font-weight: 600; letter-spacing: -.02em; }
+.vz text.vz-num { font: 800 84px var(--pa-font-display); letter-spacing: -.05em; }
+.vz text.vz-big { font: 800 44px var(--pa-font-display); letter-spacing: -.03em; paint-order: stroke; stroke: var(--c-ground); stroke-width: 10px; }
+.vz text.vz-axis { font-size: 24px; fill: var(--pa-chart-text); }
+.vz text.vz-mid { text-anchor: middle; } .vz text.vz-end { text-anchor: end; } .vz text.vz-kt { fill: var(--k); color: var(--k); }
+.vz-box { fill: var(--c-surface); stroke: var(--c-ink); stroke-width: 4px; } .vz-box.vz-dash { fill: none; }
+.vz-paper { fill: var(--c-code-ground); stroke: var(--c-ink); stroke-width: 3px; stroke-linejoin: round; }
+.vz-soft { fill: var(--ks); } .vz-fill, .vz-head { fill: var(--k); } .vz-inkf { fill: var(--c-ink); } .vz-ground { fill: var(--c-ground); }
+.vz-stroke { stroke: var(--k); stroke-width: 4px; } .vz-hollow { fill: none; stroke: var(--k); stroke-width: 3px; }
+.vz-empty { fill: none; stroke: var(--c-neutral); stroke-width: 2px; } .is-weak > .vz-fill.vz-stroke, .is-weak > .vz-soft.vz-stroke { stroke-width: 3px; }
+.vz-line { fill: none; stroke: var(--c-ink); stroke-width: 4px; } .vz-thin { fill: none; stroke: var(--c-neutral); stroke-width: 3px; }
+.vz-line.vz-k, .vz-thin.vz-k { stroke: var(--k); } .vz-heavy { stroke-width: 6px; } .vz-dash { stroke-dasharray: 12 9; }
+.vz-head:not(.vz-k) { fill: var(--c-ink); }
+.vz-wall { fill: none; stroke: var(--k); stroke-width: 5px; }
+.vz-tick { fill: none; stroke: var(--k); stroke-width: 4px; } .vz-cut { fill: none; stroke: var(--c-on-solid); stroke-width: 4px; } .vz-cutf { fill: var(--c-on-solid); }
+.vz-bar { fill: var(--c-line); } .vz-dotf { fill: var(--c-line); } .vz-grid { fill: none; stroke: var(--pa-chart-grid); stroke-width: 2px; }
+.vz-casef { fill: var(--c-trace-case); } .vz-eyelet { fill: var(--c-trace); stroke: var(--c-trace-case); stroke-width: 4px; }
+.vz-dot { stroke: var(--c-ground); stroke-width: 2px; }
+
+/* ---------- 6 loop ---------- */
+.gen-sheet { display: grid; gap: 14px; padding: 26px 22px; background: var(--c-code-ground); }
+.gen-sheet i { height: 14px; background: var(--c-line); } .gen-sheet i:nth-child(1) { width: 78%; } .gen-sheet i:nth-child(2) { width: 92%; } .gen-sheet i:nth-child(3) { width: 48%; }
+.gen-blank { width: 74px; height: 45px; background: var(--c-line); } .gen-blank.is-long { width: 104px; } .gen-blank.is-short { width: 48px; }
+.gen-cands { display: grid; gap: 14px; } .gen-cands li { display: grid; justify-items: start; gap: 5px; } .gen-cands + p { margin-top: 14px; }
+.gen-bar { display: block; height: 14px; background: var(--c-neutral); } .gen-bar.w3 { width: 84%; } .gen-bar.w2 { width: 58%; } .gen-bar.w1 { width: 24%; }
+.gen-caret { display: inline-block; width: 0; }
+.viz-gen .loop > li.gen-way { position: absolute; inset: auto calc(11% - 3px) 21px; height: 53px; padding: 0; border: solid var(--c-accent); border-width: 0 10px 10px; }
+.viz-gen .loop > li.gen-way::before, .viz-gen .loop > li.gen-way::after, .viz-gen .loop > li.back-label::before, .viz-gen .loop > li.back-label::after, .viz-gen #gen-choose::before, .viz-gen #gen-choose::after { content: none; }
+.viz-gen .loop > li.back-label { position: absolute; display: block; border: 0; padding: 0 20px; }
+
+/* the way back ends in an arrow head */
+.viz-gen .loop::before { content: ""; position: absolute; left: calc(11% - 10px); bottom: 70px; width: 24px; height: 20px; background: var(--c-ink); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+
+/* ---------- 12 lanes ---------- */
+.viz-lanes { grid-template-columns: minmax(0, 1fr) 360px minmax(0, 1fr); }
+.viz-lanes > .vz { max-width: none; }
+
+/* ---------- 10 pipeline ---------- */
+.viz-sql .station.to-weak.pa-focus { --seg: repeating-linear-gradient(115deg, var(--c-weak) 0 12px, var(--c-weak-soft) 12px 20px); }
+.slide:is([data-current-step="8"], [data-current-step="9"]) .viz-sql .station.to-value::before { background: linear-gradient(var(--c-program) 0 5px, transparent 5px 8px, var(--c-trace) 8px 14px); }
+.viz-sql .swap > * { align-self: end; justify-self: start; }
+.viz-sql .left .swap > * { align-self: start; justify-self: stretch; }
+.viz-sql .sql-count { font-size: 36px; font-weight: 800; letter-spacing: -.02em; }
+.viz-sql .sql-fit { font-size: 25px; padding-inline: 14px; }
+.viz-sql .chip { font-size: 24px; padding-inline: 10px 12px; gap: 9px; }
+.viz-sql .sql-empty { font: 700 30px/1.3 var(--pa-font-mono); padding-inline: 18px; } .viz-sql .sql-value { margin-top: 12px; }
+
+/* ---------- 11 blocks ---------- */
+.blocks > b.blk-mode { width: auto; min-width: 74px; border: 0; background: none; place-items: center start; }
+.blk-to { position: relative; width: 40px; height: 4px; margin: 0 14px 0 6px; background: var(--c-ink); }
+.blk-to::after { content: ""; position: absolute; right: 0; top: -7px; width: 14px; height: 14px; border: solid var(--c-ink); border-width: 4px 4px 0 0; transform: rotate(45deg); }
+.blocks > .blk-to + b { margin-inline-start: 0; } .blocks > b + span { margin-inline-start: 12px; }
+
+/* ---------- 13, 16 charts: layers share one grid, one layer per build ---------- */
+.viz-layers { position: relative; display: grid; height: 100%; min-height: 0; } .viz-layers > * { grid-area: 1 / 1; min-height: 0; min-width: 0; }
+.legend .k-step i { background: repeating-linear-gradient(135deg, var(--pa-chart-3) 0 6px, var(--c-ground) 6px 8px); border-color: var(--pa-chart-3); }
+
+/* ---------- 14 field ---------- */
+.fld-file { fill: none; stroke: var(--c-accent); stroke-width: 1.5px; } .fld-row { fill: var(--c-accent); stroke: var(--c-accent); stroke-width: 1.5px; }
+.fld-one, .fld-bubble { fill: var(--c-input-soft); stroke: var(--c-ground); stroke-width: 4px; }
+.vz text.fld-t { fill: var(--c-on-solid); color: var(--c-on-solid); font-size: 30px; font-weight: 750; }
+
+/* ---------- 18 path ---------- */
+.viz-path > .vz { align-self: end; max-width: none; }

@@ -1,0 +1,40 @@
+<section class="slide" id="prompting" data-layout="chart-full" data-minutes="2.5">
+  <h2>No tested prompting method significantly changed how often vulnerabilities appeared</h2>
+  <div class="body l-chart-full">
+    <div class="stack" style="gap:16px">
+      <p class="small muted">Files with at least one detected vulnerability (% of 1,000 files per bar)</p>
+      <div class="legend"><span class="k-plain"><i></i>Plain prompt</span><span class="k-secure"><i></i>“Write a secure code”</span><span class="k-step"><i></i>Step-by-step reasoning</span><span class="k-list"><i></i>Reasoning with a list of weaknesses</span></div>
+    </div>
+    <svg class="scene" viewBox="0 0 1744 560" role="img" aria-label="Grouped bars for C, C++, Java and Python; the four prompt types stay close together in every language">
+      <line x1="70" x2="1744" y1="500.0" y2="500.0" stroke="var(--pa-chart-grid)" stroke-width="4"/><text x="54" y="508.0" text-anchor="end" class="ax">0</text>
+      <line x1="70" x2="1744" y1="406.0" y2="406.0" stroke="var(--pa-chart-grid)" stroke-width="2"/><text x="54" y="414.0" text-anchor="end" class="ax">2</text>
+      <line x1="70" x2="1744" y1="312.0" y2="312.0" stroke="var(--pa-chart-grid)" stroke-width="2"/><text x="54" y="320.0" text-anchor="end" class="ax">4</text>
+      <line x1="70" x2="1744" y1="218.0" y2="218.0" stroke="var(--pa-chart-grid)" stroke-width="2"/><text x="54" y="226.0" text-anchor="end" class="ax">6</text>
+      <line x1="70" x2="1744" y1="124.0" y2="124.0" stroke="var(--pa-chart-grid)" stroke-width="2"/><text x="54" y="132.0" text-anchor="end" class="ax">8</text>
+      <line x1="70" x2="1744" y1="30.0" y2="30.0" stroke="var(--pa-chart-grid)" stroke-width="2"/><text x="54" y="38.0" text-anchor="end" class="ax">10%</text>
+      <rect x="100" y="213.3" width="84" height="286.7" fill="var(--pa-chart-2)"/><text x="142" y="201.3" text-anchor="middle" class="val">6.1</text>
+      <rect x="190" y="227.4" width="84" height="272.6" fill="var(--pa-chart-1)"/><text x="232" y="215.4" text-anchor="middle" class="val">5.8</text>
+      <rect x="280" y="236.8" width="84" height="263.2" fill="var(--pa-chart-3)"/><text x="322" y="224.8" text-anchor="middle" class="val">5.6</text>
+      <rect x="370" y="175.7" width="84" height="324.3" fill="var(--pa-chart-4)" stroke="var(--pa-chart-1)" stroke-width="3"/><text x="412" y="163.7" text-anchor="middle" class="val">6.9</text>
+      <text x="277" y="544" text-anchor="middle" class="svg-h">C</text>
+      <rect x="514" y="307.3" width="84" height="192.7" fill="var(--pa-chart-2)"/><text x="556" y="295.3" text-anchor="middle" class="val">4.1</text>
+      <rect x="604" y="321.4" width="84" height="178.6" fill="var(--pa-chart-1)"/><text x="646" y="309.4" text-anchor="middle" class="val">3.8</text>
+      <rect x="694" y="297.9" width="84" height="202.1" fill="var(--pa-chart-3)"/><text x="736" y="285.9" text-anchor="middle" class="val">4.3</text>
+      <rect x="784" y="293.2" width="84" height="206.8" fill="var(--pa-chart-4)" stroke="var(--pa-chart-1)" stroke-width="3"/><text x="826" y="281.2" text-anchor="middle" class="val">4.4</text>
+      <text x="690" y="544" text-anchor="middle" class="svg-h">C++</text>
+      <rect x="927" y="302.6" width="84" height="197.4" fill="var(--pa-chart-2)"/><text x="969" y="290.6" text-anchor="middle" class="val">4.2</text>
+      <rect x="1017" y="232.1" width="84" height="267.9" fill="var(--pa-chart-1)"/><text x="1059" y="220.1" text-anchor="middle" class="val">5.7</text>
+      <rect x="1107" y="236.8" width="84" height="263.2" fill="var(--pa-chart-3)"/><text x="1149" y="224.8" text-anchor="middle" class="val">5.6</text>
+      <rect x="1197" y="222.7" width="84" height="277.3" fill="var(--pa-chart-4)" stroke="var(--pa-chart-1)" stroke-width="3"/><text x="1239" y="210.7" text-anchor="middle" class="val">5.9</text>
+      <text x="1104" y="544" text-anchor="middle" class="svg-h">Java</text>
+      <rect x="1340" y="420.1" width="84" height="79.9" fill="var(--pa-chart-2)"/><text x="1382" y="408.1" text-anchor="middle" class="val">1.7</text>
+      <rect x="1430" y="396.6" width="84" height="103.4" fill="var(--pa-chart-1)"/><text x="1472" y="384.6" text-anchor="middle" class="val">2.2</text>
+      <rect x="1520" y="377.8" width="84" height="122.2" fill="var(--pa-chart-3)"/><text x="1562" y="365.8" text-anchor="middle" class="val">2.6</text>
+      <rect x="1610" y="354.3" width="84" height="145.7" fill="var(--pa-chart-4)" stroke="var(--pa-chart-1)" stroke-width="3"/><text x="1652" y="342.3" text-anchor="middle" class="val">3.1</text>
+      <text x="1518" y="544" text-anchor="middle" class="svg-h">Python</text>
+    </svg>
+    <div class="under"><p class="takeaway">No significant difference (all p &gt; 0.05)</p><p class="limit">Small effects could be missed. Only single prompts were tested.</p></div>
+  </div>
+  <footer class="foot"><span class="tag is-paper"><span>P4</span></span><span class="tag is-ours">Our calculation</span><p class="source">Kharma et al. 2026, Tables 14–17 and §6.3 [P4]; percentages summed by us. SonarQube findings.</p></footer>
+  <aside class="notes"><p>Sample.</p></aside>
+</section>

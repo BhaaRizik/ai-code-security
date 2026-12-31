@@ -1,0 +1,93 @@
+<section class="slide" id="sqli" data-layout="sql-pipeline" data-minutes="4" data-cue="demo">
+  <h2>SQL injection happens when user input becomes part of the command</h2>
+  <div class="body">
+<!-- 10-sqli: Slide 10, whole .body. Builds 1-9. Static text only. The engineer puts the two code panels into #sql-code-unsafe and #sql-code-safe. Generated: change source/tools/gen-viz.mjs, then paste. -->
+<div class="l-sql viz-sql">
+<ol class="pipe">
+<li class="station is-input" id="sql-input"><div class="load"><p class="app-label"><b>Account lookup</b> Customer name</p><div class="field"><div class="swap"><div data-step-out="3"><span class="chip">tom</span></div><div data-step="3" data-anim="type"><span class="chip">tom' or '1'='1</span></div></div></div></div><div class="name">Input</div></li>
+<li class="station is-input" id="sql-java"><div class="load swap"><div data-step="1" data-anim="fade" data-dur=".25" data-delay="0.5" data-step-out="3"><span class="chip">tom</span></div><div data-step="4" data-anim="fade" data-dur=".25" data-delay="0.5" data-step-out="7"><span class="chip">tom' or '1'='1</span></div><div data-step="8" data-anim="fade" data-dur=".25" data-delay="0.5"><span class="chip">tom' or '1'='1</span></div></div><div class="name">Java code</div></li>
+<li class="station to-weak to-value" id="sql-query" data-focus-at="4,5,6"><div class="load swap"><div data-step="1" data-anim="fade" data-dur=".25" data-delay="1.2" data-step-out="3"><span class="chip is-joined"><span>'tom'</span></span></div><div data-step="4" data-anim="fade" data-dur=".25" data-delay="1.7" data-step-out="7"><span class="chip is-joined"><span>'tom' or '1'='1'</span></span></div><div data-step="7" data-anim="fade" data-dur=".25" data-delay="0.4" data-step-out="8"><span class="slot sql-empty">?</span></div><div data-step="8" data-anim="fade" data-dur=".25" data-delay="1.3"><span class="slot"><span class="chip">tom' or '1'='1</span></span></div></div><div class="name">SQL query</div></li>
+<li class="station to-weak to-value" id="sql-db" data-focus-at="5,6"><div class="load"><svg class="vz is-program" width="62" height="66" viewBox="0 0 62 66" aria-hidden="true"><path class="vz-soft vz-stroke" d="M3 13v40c0 6 12 10 28 10s28-4 28-10V13"/><ellipse class="vz-soft vz-stroke" cx="31" cy="13" rx="28" ry="10"/></svg></div><div class="name">Database</div></li>
+<li class="station " id="sql-result"><div class="load swap"><div class="sql-count" data-step="1" data-anim="fade" data-dur=".25" data-delay="2.6" data-step-out="3">1 row</div><div class="sql-count is-weak" data-step="5" data-anim="fade" data-dur=".25" data-delay="1.9" data-step-out="7">All rows</div><div class="sql-count" data-step="8" data-anim="fade" data-dur=".25" data-delay="2.6">No rows</div></div><div class="name">Result</div></li>
+</ol>
+<div class="left">
+  <div class="swap">
+    <div id="sql-code-unsafe" data-step="2" data-step-out="7"><div class="code"><div class="lines">
+      <span class="ln">String query = <span class="s">"SELECT account_balance FROM user_data WHERE user_name = '"</span></span>
+      <span class="ln is-weak">    <span class="w">+ <span class="v">request.getParameter("customerName")</span> +</span> <span class="s">"'"</span>;<span class="ln-note is-weak">Input is joined to the command</span></span>
+      <span class="ln">Statement statement = connection.createStatement();</span>
+      <span class="ln">ResultSet results = statement.executeQuery(query);</span>
+    </div></div></div>
+    <div id="sql-code-safe" data-step="7" data-delay=".25" data-step-out="9"><div class="code"><div class="lines">
+      <span class="ln">String customerName = <span class="v">request.getParameter("customerName")</span>;</span>
+      <span class="ln is-fixed">String query = <span class="s">"SELECT account_balance FROM user_data WHERE user_name = <span class="fix">?</span>"</span>;</span>
+      <span class="ln">PreparedStatement statement = connection.prepareStatement(query);</span>
+      <span class="ln is-fixed">statement.<span class="fix">setString</span>(<span class="n">1</span>, <span class="v">customerName</span>);<span class="ln-note is-checked">Input is sent separately, as a value</span></span>
+      <span class="ln">ResultSet results = statement.executeQuery();</span>
+    </div></div></div>
+    <div class="compare-rows" id="sql-compare" data-step="9" data-anim="hold">
+      <div><p class="compare-name"><span class="badge is-weak"><span>Joined text</span></span><span>Input is joined to the command</span><b>All rows</b></p><div class="sql sql-fit"><span>SELECT account_balance FROM user_data WHERE user_name = 'tom<span class="leak"><span>' or '1'='1</span></span>'</span></div></div>
+      <div><p class="compare-name"><span class="badge is-checked"><span>Separate value</span></span><span>Input is sent separately, as a value</span><b>No rows</b></p><div class="sql sql-fit"><span>SELECT account_balance FROM user_data WHERE user_name = <span class="slot"><span>?</span></span></span></div><p class="sql-value to-slot"><span class="slot"><span class="chip">tom' or '1'='1</span></span></p></div>
+    </div>
+  </div>
+  <div class="swap sql-sents">
+    <div class="sql sql-fit" id="sql-sent-tom" data-step="1" data-step-out="3" data-anim="fade" data-delay="1.2"><span>SELECT account_balance FROM user_data WHERE user_name = '<span class="in"><span>tom</span></span>'</span></div>
+    <div class="sql sql-fit" id="sql-sent" data-step="4" data-step-out="7" data-anim="reveal" data-dur=".7" data-delay="2.1"><span>SELECT account_balance FROM user_data WHERE user_name = '<span class="in"><span>tom</span></span><span class="leak"><span>' or '1'='1</span></span>'</span></div>
+    <div id="sql-sent-safe" data-step="8" data-step-out="9" data-anim="fade" data-delay="1.3"><div class="sql sql-fit"><span>SELECT account_balance FROM user_data WHERE user_name = <span class="slot"><span>?</span></span></span></div><p class="sql-value to-slot"><span class="slot"><span class="chip">tom' or '1'='1</span></span></p></div>
+  </div>
+</div>
+<div class="right">
+  <table class="data" id="sql-table"><thead><tr><th>user_name</th><th>account_balance</th></tr></thead><tbody>
+  <tr class="to-hit"><td>tom</td><td>120</td></tr>
+  <tr class="to-hit"><td>ana</td><td>940</td></tr>
+  <tr class="to-hit"><td>lee</td><td>75</td></tr></tbody></table>
+  <p class="takeaway" id="sql-impact" data-step="6" data-step-out="7">Read, change or delete data</p>
+</div>
+</div>
+  </div>
+  <footer class="foot"><span class="tag is-background">Background example (OWASP), used for teaching</span><p class="source">OWASP SQL Injection Prevention Cheat Sheet [B12]; OWASP SQL Injection [B11]; MITRE CWE-89 [B6]. Table data is illustrative. Not a finding of the five papers.</p></footer>
+<!-- 10-fliers: Slide 10, direct children of the section: travelling copies, moved by the hook. Generated: change source/tools/gen-viz.mjs, then paste. -->
+<div class="fly" id="fly-tom" aria-hidden="true"><span class="chip">tom</span></div>
+<div class="fly" id="fly-tom-q" aria-hidden="true"><span class="chip is-joined"><span>'tom'</span></span></div>
+<div class="fly" id="fly-bad" aria-hidden="true"><span class="chip half top">tom' or '1'='1</span><span class="chip half bot">tom' or '1'='1</span></div>
+<div class="fly" id="fly-bad-q" aria-hidden="true"><span class="chip is-joined"><span>'tom' or '1'='1'</span></span></div>
+<div class="fly" id="fly-safe" aria-hidden="true"><span class="chip">tom' or '1'='1</span></div>
+<div class="fly" id="fly-cmd" aria-hidden="true"><span class="chip is-joined"><span>command</span></span></div>
+<div class="fly" id="fly-val" aria-hidden="true"><span class="chip">value</span></div>
+  <aside class="notes">
+    <ol class="cues">
+      <li data-build="0">The app. <em>Next click: Normal input <code>tom</code> travels to the database; one row returns.</em></li>
+      <li data-build="1">Normal use. <em>Next click: The unsafe code appears; the joining line is highlighted.</em></li>
+      <li data-build="2">The unsafe line. <em>Next click: The crafted input is typed in the form.</em></li>
+      <li data-build="3">Crafted input. <em>Next click: The assembled query is shown; the quote after <code>tom</code> and the added condition are highlighted.</em></li>
+      <li data-build="4">Read the query. <em>Next click: All rows return.</em></li>
+      <li data-build="5">Result. <em>Next click: The impact line appears.</em></li>
+      <li data-build="6">Impact. <em>Next click: The safe code replaces the unsafe code; <code>?</code> and <code>setString</code> are highlighted.</em></li>
+      <li data-build="7">Safe code. <em>Next click: The same crafted input travels as one closed value; no rows return.</em></li>
+      <li data-build="8">Same input again. <em>Next click: Unsafe and safe query appear side by side.</em></li>
+      <li data-build="9">Compare. <em>Next click: next slide, “Can you identify what is wrong with this implementation?”.</em></li>
+    </ol>
+    <h4>Say</h4>
+    <p><b>[B0]</b> In this small application, you type a customer name, and it shows the account balance. The data is in a database. SQL is the language we use to ask it questions. The example comes from OWASP, a non-profit organisation for software security. It is easy to see. I am not saying it is the most common mistake in AI code today.</p>
+    <p><b>[B1]</b> First, normal use. We type “tom”. The name goes through the Java code, into a query, and to the database. We get one row.</p>
+    <p><b>[B2]</b> Here is the code. The highlighted line takes the text from the user and joins it directly to the SQL command. Now there is only one long text. The database cannot see which part came from the programmer and which from the user.</p>
+    <p><b>[B3]</b> Now somebody types “tom”, a single quote, and then “or one equals one”, also with quotes.</p>
+    <p><b>[B4]</b> Let us read the final query. “User name equals tom.” The quote that the user typed ends the name here. Then the database reads a new condition: “or one equals one”. That is always true, so every row matches.</p>
+    <p><b>[B5]</b> And we get every balance. The database did not break. It followed the command that it received.</p>
+    <p><b>[B6]</b> In a real system, an attacker may read sensitive data, or change or delete it. That depends on the database and the application’s rights.</p>
+    <p><b>[B7]</b> Here is the secure version. The command has a question mark in the place of the name. This is a parameterised query, or prepared statement. First we give the database the command. Then we send the name separately, with “set string”.</p>
+    <p><b>[B8]</b> The same input again. Now the database looks for a customer whose complete name is this strange text. Nobody has that name, so we get no rows.</p>
+    <p><b>[B9]</b> In the first query, the input is joined to the command. In the second, it is sent as a separate value. We did not forbid special characters. We kept the command and the data apart.</p>
+    <p>One limit: who may see Tom’s balance needs a separate access check.</p>
+    <h4>Key points</h4>
+    <p>Concatenation is the flaw; the quote ends the text value; separation is the fix; access control is a different check.</p>
+    <h4>Context</h4>
+    <p>evidence for SQL injection in AI code in our papers is older. Pearce et al. 2022, as reported in P1, found 75%, 48% and 65% vulnerable outputs in three Copilot scenarios. SQL injection does not appear in P4’s lists of leading weaknesses. Use the demo as a teaching case. Joining text in this way is called string concatenation. With normal input the unsafe version also passes its test.</p>
+    <h4>Ask</h4>
+    <p>optional at B4: “What does the database do now?” Expected: it returns everything, because the condition is always true.</p>
+    <h4>Transition</h4>
+    <p>“That was an example from a textbook source. The next piece of code was written by an AI model, in one of our papers. This time you are the reviewer.”</p>
+    <h4>Time</h4>
+    <p>4.0 min. Clock 21:30 to 25:30.</p>
+  </aside>
+</section>

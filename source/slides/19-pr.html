@@ -1,0 +1,77 @@
+<section class="slide" id="pr" data-layout="pull-request-checklist" data-minutes="3.5" data-cue="discuss">
+  <h2>You are reviewing this pull request. What would you check before approving it?</h2>
+  <div class="body l-pr">
+    <div class="pr-head"><b>#214 Add attendee search and email reminders</b><span>Campus Events app</span><span class="badge is-weak" data-step="5" data-delay="1.5"><span>Request changes</span></span><span class="badge is-tests">38 tests pass</span></div>
+    <div class="swap">
+      <div class="pr" id="pr-code" data-step-out="5">
+        <div class="stack">
+          <div class="code"><div class="code-bar">AttendeeController.java</div><div class="lines">
+            <span class="ln">@GetMapping(<span class="s">"/events/{id}/attendees"</span>)<b class="marker" data-step="3"><span>3</span></b></span>
+            <span class="ln"><span class="k">public</span> List&lt;Attendee&gt; search(@PathVariable <span class="k">long</span> id,</span>
+            <span class="ln">                             @RequestParam String <span class="v waits" data-focus-at="2,3,4,5">name</span>) {</span>
+            <span class="ln to-weak" data-focus-at="2,3,4,5">  String sql = <span class="s">"SELECT * FROM attendees WHERE event_id = "</span> + id<b class="marker" data-step="2"><span>1</span></b></span>
+            <span class="ln to-weak" data-focus-at="2,3,4,5">      + <span class="s">" AND name = '"</span> + <span class="v waits" data-focus-at="2,3,4,5">name</span> + <span class="s">"'"</span>;</span>
+            <span class="ln">  <span class="k">return</span> jdbc.query(sql, attendeeMapper);</span>
+            <span class="ln">}</span>
+          </div></div>
+          <div class="code"><div class="code-bar">ReminderMailer.java</div><div class="lines">
+            <span class="ln to-weak" id="pr-secret" data-focus-at="2,3,4,5"><span class="k">private static final</span> String SMTP_PASSWORD = <span class="s">"example-only-123"</span>;<b class="marker" data-step="2" data-delay=".4"><span>2</span></b></span>
+          </div></div>
+          <div class="code"><div class="code-bar">AttendeeControllerTest.java: the search test</div><div class="lines">
+            <span class="ln">mvc.perform(get(<span class="s">"/events/7/attendees"</span>).param(<span class="s">"name"</span>, <span class="s">"Ana"</span>))<b class="marker" data-step="4" data-delay=".4"><span>5</span></b></span>
+            <span class="ln">   .andExpect(status().isOk());</span>
+          </div></div>
+        </div>
+        <div class="stack">
+          <p>“Generated with an AI assistant. All 38 tests pass.”</p>
+          <ul class="files"><li><span>AttendeeController.java</span><span>+34</span></li><li><span>ReminderMailer.java</span><span>+27</span></li><li><span>pom.xml</span><span>+5</span></li><li><span>AttendeeControllerTest.java</span><span>+41</span></li></ul>
+          <div class="code"><div class="code-bar">pom.xml: added lines</div><div class="lines">
+            <span class="ln">&lt;dependency&gt;<b class="marker" data-step="4"><span>4</span></b></span>
+            <span class="ln">  &lt;groupId&gt;com.example&lt;/groupId&gt;</span>
+            <span class="ln">  &lt;artifactId&gt;quick-mailer&lt;/artifactId&gt;</span>
+            <span class="ln">  &lt;version&gt;1.2.0&lt;/version&gt;</span>
+            <span class="ln">&lt;/dependency&gt;</span>
+          </div></div>
+          <div class="audience" data-step="1" data-step-out="2"><div class="ix-cue" data-kind="spot" data-time="60 s">Find as many problems as you can</div><div class="ix-timer" data-seconds="60"></div></div>
+        </div>
+      </div>
+      <ol class="checklist" id="pr-checklist" data-step="5" data-anim="hold">
+      <li><b>Purpose:</b><span>can I explain every line?</span></li>
+      <li><b>Input:</b><span>is it validated and kept separate from commands?</span><span class="found"><b class="marker in-flow"><span>1</span></b><code>+ " AND name = '" + name + "'"</code></span></li>
+      <li><b>Access:</b><span>who may call this?</span><span class="found"><b class="marker in-flow"><span>3</span></b><code>@GetMapping("/events/{id}/attendees")</code></span></li>
+      <li><b>Secrets and encryption:</b><span>nothing hard-coded, cipher mode set?</span><span class="found"><b class="marker in-flow"><span>2</span></b><code>SMTP_PASSWORD = "example-only-123"</code></span></li>
+      <li><b>Dependencies:</b><span>known, needed, scanned?</span><span class="found"><b class="marker in-flow"><span>4</span></b><code>quick-mailer 1.2.0</code></span></li>
+      <li><b>Evidence:</b><span>scan results and tests with hostile input?</span><span class="found"><b class="marker in-flow"><span>5</span></b><code>.param("name", "Ana")</code></span></li>
+      </ol>
+    </div>
+  </div>
+  <footer class="foot"><span class="tag is-ours">Our example</span><p class="source">Fictional project and library.<span data-step="2"> Background: MITRE CWE-89, CWE-798 [B6, B7]; NIST SP 800-218 [B5]</span><span data-step="4">; OWASP Component Analysis [B14]</span></p></footer>
+  <aside class="notes">
+    <ol class="cues">
+      <li data-build="0">The situation. <em>Next click: Cue and 60-second timer.</em></li>
+      <li data-build="1">Timer, then collect findings. <em>Next click: Markers 1 and 2 (SQL command, password).</em></li>
+      <li data-build="2">The two code problems. <em>Next click: Marker 3 (access).</em></li>
+      <li data-build="3">What is missing. <em>Next click: Markers 4 and 5 (library, test).</em></li>
+      <li data-build="4">Library and test. <em>Next click: The checklist and the decision.</em></li>
+      <li data-build="5">Checklist. <em>Next click: next slide, “Trust AI-generated code to the extent that it has been checked”.</em></li>
+    </ol>
+    <h4>Say</h4>
+    <p><b>[B0]</b> A pull request is a proposal to add a change to a project. This one, for an application that manages university events, adds a search for attendees and reminder emails. The description says: generated with an AI assistant, all thirty-eight tests pass. You see the important lines.</p>
+    <p><b>[B1]</b> You are the reviewer. You have sixty seconds. Work in pairs, and find as many problems as you can.</p>
+    <p>What did you find?</p>
+    <p><b>[B2]</b> First, the search joins the name to the SQL command, as in our demonstration. Second, the mail password is in the source code. We should remove it and also change it, because it stays in the history of the project.</p>
+    <p><b>[B3]</b> The third one is harder, because it is not in the code. Who may call this search? It returns personal data, and we see no access check. Perhaps it is in another file. A reviewer must ask.</p>
+    <p><b>[B4]</b> Fourth, there is a new library. Do we need it? Who maintains it? Has it been scanned? And fifth, the test searches only for “Ana”. It never tries a name with a quote. So the tests pass, and the first problem stays hidden.</p>
+    <p><b>[B5]</b> Your findings lead to these six questions. Purpose, input, access, secrets, dependencies, evidence. For this pull request the decision is: request changes. You can use this list for any code, also for code that people wrote.</p>
+    <h4>Key points</h4>
+    <p>Some problems are visible, some are missing things; use the six questions; decide on evidence.</p>
+    <h4>Context</h4>
+    <p>the project, the library and the password are invented. The search test on the slide is the only one for the search. <code>event_id</code> is a number type, so the main injection risk is <code>name</code>; both values should still be parameters. A corrected query is <code>“SELECT * FROM attendees WHERE event_id = ? AND name = ?”</code> with <code>jdbc.query(sql, attendeeMapper, id, name)</code>. If time is short, collect only three findings and go to the checklist. Markers: 1 the name is joined to the SQL command (slide 10); 2 password in the source code, CWE-798 (slide 8); 3 no visible check that the caller may see the attendees (slides 3, 4, 10); 4 a new library that nobody has discussed or scanned (slide 17); 5 the test uses only a normal name (slides 4, 16). In build 5 the five findings stay beside the questions they belong to.</p>
+    <h4>Ask</h4>
+    <p>“What would you check?” Expected: SQL injection, password, access rights, the new library, weak tests. Further good answers: <code>SELECT *</code> returns more fields than needed; no limit on the number of results; log and privacy rules.</p>
+    <h4>Transition</h4>
+    <p>“You have just done the work that this whole session is about. Let us return to the first question.”</p>
+    <h4>Time</h4>
+    <p>3.5 min. Clock 43:00 to 46:30.</p>
+  </aside>
+</section>

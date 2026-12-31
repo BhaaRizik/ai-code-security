@@ -1,0 +1,6 @@
+/* data-wait="1": set by scripts/30-motion.js while the cause of a mark is still on its way; the mark appears on arrival. */
+.slide .viz-sql .station.to-weak.to-value[data-wait="1"]::before { background: var(--c-program); }
+.slide .ln.to-weak.pa-focus[data-wait="1"] { background: none; box-shadow: none; }
+.slide .ln.to-weak.pa-focus[data-wait="1"]::before { visibility: hidden; }
+/* A travelling piece of query text stays apart from the text it was copied from. */
+.fly .chip.is-joined { box-shadow: 0 0 0 4px var(--c-ground); }

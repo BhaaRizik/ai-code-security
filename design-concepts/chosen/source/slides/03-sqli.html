@@ -1,0 +1,35 @@
+<section class="slide" id="sqli" data-layout="sql-pipeline" data-minutes="4" data-cue="demo">
+  <h2>SQL injection happens when user input becomes part of the command</h2>
+  <div class="body l-sql">
+    <div class="pipe">
+      <div class="station is-input"><div class="load"><span class="field"><span class="chip">tom' or '1'='1</span></span></div><p class="name">Input <small>Customer name</small></p></div>
+      <div class="station is-weak"><div class="load mono small"><b>command</b> + <span class="v">input</span></div><p class="name">Java code <small>Input is joined to the command</small></p></div>
+      <div class="station is-weak"><div class="load"><span class="chip is-joined"><span>'tom' or '1'='1'</span></span></div><p class="name">SQL query <small>One text, one command</small></p></div>
+      <div class="station is-weak"><div class="load"><svg width="92" height="84" viewBox="0 0 92 84" aria-hidden="true"><path class="svg-paper" d="M3 15v54c0 7 19 12 43 12s43-5 43-12V15"/><ellipse class="svg-paper" cx="46" cy="15" rx="43" ry="12"/></svg></div><p class="name">Database</p></div>
+      <div class="station is-weak"><div class="load"><b class="num" style="font-size:60px">All rows</b></div><p class="name">Result</p></div>
+    </div>
+    <div class="left">
+      <div class="code">
+        <div class="code-bar"><span>Unsafe version</span></div>
+        <div class="lines">
+          <span class="ln">String query = <span class="s">"SELECT account_balance FROM user_data WHERE user_name = '"</span></span>
+          <span class="ln is-weak">    <span class="w">+ <span class="v">request.getParameter("customerName")</span> +</span> <span class="s">"'"</span>;</span>
+          <span class="ln">Statement statement = connection.createStatement();</span>
+          <span class="ln">ResultSet results = statement.executeQuery(query);</span>
+        </div>
+      </div>
+      <div>
+        <p class="small" style="padding-bottom:8px"><b>What the database receives</b></p>
+        <div class="sql"><span>SELECT account_balance FROM user_data
+WHERE user_name = 'tom<span class="leak"><span>' or '1'='1</span></span>'</span></div>
+      </div>
+    </div>
+    <div class="right">
+      <table class="data"><thead><tr><th>user_name</th><th>balance</th></tr></thead>
+        <tbody><tr class="is-leaked"><td>tom</td><td>120</td></tr><tr class="is-leaked"><td>ana</td><td>940</td></tr><tr class="is-leaked"><td>lee</td><td>75</td></tr></tbody></table>
+      <p class="takeaway">Read, change or delete data</p>
+    </div>
+  </div>
+  <footer class="foot"><span class="tag is-background">Background example (OWASP), used for teaching</span><p class="source">OWASP SQL Injection Prevention Cheat Sheet [B12]; OWASP SQL Injection [B11]; MITRE CWE-89 [B6]. Table data is illustrative. Not a finding of the five papers.</p></footer>
+  <aside class="notes"><p>Sample.</p></aside>
+</section>

@@ -1,0 +1,15 @@
+{
+  "mode": "C",
+  "modeName": "HYBRID_RESEARCH",
+  "topic": "Security of AI-Generated Code",
+  "createdAt": "2026-12-25T08:48:43.291Z",
+  "externalSearchAuthorized": true,
+  "authorizations": [
+    {
+      "scope": "external",
+      "detail": "ONLY to define fundamental software-security concepts (OWASP, MITRE CWE, NIST or similarly authoritative). Always labelled as background, never as a finding of the five papers. No further empirical studies of AI code; no third-party summary in place of a paper.",
+      "grantedBy": "user (via orchestrator, recorded in brief.md)",
+      "at": "2026-12-25"
+    }
+  ]
+}

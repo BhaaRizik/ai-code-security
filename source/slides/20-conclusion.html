@@ -1,0 +1,38 @@
+<section class="slide is-room" id="conclusion" data-layout="conclusion" data-transition="push" data-transition-dur="0.6" data-minutes="1.5">
+  <h2>Trust AI-generated code to the extent that it has been checked</h2>
+  <div class="body l-conclusion">
+    <div><h3>What the evidence supports</h3><ul class="supported"><li data-step="1">Working code can be insecure</li><li data-step="1" data-delay=".15">Asking for secure code showed no significant effect in P4</li><li data-step="1" data-delay=".3">AI review can assist; people and tools still need to check</li></ul></div>
+    <div><h3>What remains open</h3><ul class="open"><li data-step="2">Is AI code worse than human code?</li><li data-step="2" data-delay=".15">What causes the flaws?</li><li data-step="2" data-delay=".3">Which combination of checks works best?</li></ul></div>
+    <div class="window is-return">
+      <div class="window-bar" aria-hidden="true"><i></i><i></i></div>
+      <svg viewBox="0 0 424 380" aria-hidden="true"><path class="trace-case" d="M-40 60H290V104H70V148H352V192H110V236H262V280H70V324H330"/><path class="trace" d="M-40 60H290V104H70V148H352V192H110V236H262V280H70V324H330"/></svg>
+      <div class="badges"><span class="badge is-tests">Compiles</span><span class="badge is-tests">Tests pass</span>
+        <div class="swap"><span class="badge is-open" data-step-out="3">Secure?</span>
+          <div class="checked-by"><span class="badge is-checked" data-step="3"><span>Checked by</span></span><ul><li data-step="3" data-delay=".25">review</li><li data-step="3" data-delay=".50">scan</li><li data-step="3" data-delay=".75">tests</li><li data-step="3" data-delay="1.00">approval</li></ul></div></div></div>
+    </div>
+  </div>
+  <footer class="foot"><p class="source">P1 §5.3.1, §5.4.1, §7; P2 §3; P3 §7; P4 §6.3, §6.5; P5 §VIII. Human study: Perry et al. 2023, as reported in P1.</p></footer>
+  <aside class="notes">
+    <ol class="cues">
+      <li data-build="0">The answer. <em>Next click: Three points under “What the evidence supports”.</em></li>
+      <li data-build="1">Supported. <em>Next click: Three questions under “What remains open”.</em></li>
+      <li data-build="2">Open. <em>Next click: The returning badge “Checked by”.</em></li>
+      <li data-build="3">Back to the first scene. <em>Next click: next slide, “Would you deploy AI-generated code into a production application without reviewing it?”.</em></li>
+    </ol>
+    <h4>Say</h4>
+    <p><b>[B0]</b> Can we trust code that AI writes for us? My answer is: to the extent that we have checked it.</p>
+    <p><b>[B1]</b> The evidence supports three points. Code can work and still be insecure. Asking for secure code showed no significant effect in the study that tested it. And AI can assist with review, but the papers do not support using it as the only check.</p>
+    <p><b>[B2]</b> Three questions are still open. Is AI code worse than human code? The studies disagree. What causes the flaws? We have only proposed explanations. And nobody in these papers measured which combination of checks works best. The models also change quickly, and these results describe the versions that were tested.</p>
+    <p><b>[B3]</b> At the beginning, one question was open. We answer it with a review, a scan, tests with hostile input, and a person who approves the result. For a small private script you may need less. For a system with personal data you need more.</p>
+    <h4>Key points</h4>
+    <p>Conditional answer; three supported points; three open questions; the amount of checking depends on the risk.</p>
+    <h4>Context</h4>
+    <p>the level of checking by risk is our practical advice, not a result from the papers.</p>
+    <h4>Ask</h4>
+    <p>none.</p>
+    <h4>Transition</h4>
+    <p>“I promised to ask you one question again.”</p>
+    <h4>Time</h4>
+    <p>1.5 min. Clock 46:30 to 48:00.</p>
+  </aside>
+</section>

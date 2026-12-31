@@ -1,0 +1,6 @@
+model,pass_rate_pct,sonarqube_issues,loc,issues_per_kloc,issues_per_passing_task,vulnerabilities,vuln_per_kloc,blocker_pct,critical_pct,major_pct,minor_pct
+Claude Sonnet 4,77.04,7225,370816,19.48,2.11,141,0.38,59.57,28.37,5.67,6.38
+Claude 3.7 Sonnet,72.46,6576,288126,22.82,2.04,116,0.4,56.03,28.45,5.17,10.34
+GPT-4o,69.67,5476,209994,26.08,1.77,112,0.53,62.5,23.21,5.36,8.93
+Llama 3.2 90B,61.47,5159,196927,26.2,1.89,123,0.62,70.73,22.76,1.63,4.88
+OpenCoder-8B,60.43,3903,120288,32.45,1.45,67,0.56,64.18,26.87,1.49,7.46

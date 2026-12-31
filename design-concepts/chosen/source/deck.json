@@ -1,0 +1,17 @@
+{
+  "title": "Security of AI-Generated Code",
+  "lang": "en",
+  "dir": "ltr",
+  "motion": "subtle",
+  "transition": "fade",
+  "stepAnim": "fade",
+  "fonts": [
+    {
+      "id": "manrope"
+    },
+    {
+      "id": "jetbrains-mono"
+    }
+  ],
+  "numberLocale": "en-US"
+}

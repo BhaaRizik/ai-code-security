@@ -1,0 +1,2249 @@
+{
+  "facts": [
+    {
+      "id": "F101",
+      "claim": "P1 reviews 19 peer-reviewed studies selected from 95 database hits (search in the last week of November 2023) plus snowballing",
+      "value": 19,
+      "unit": "papers",
+      "denominator": "papers",
+      "sources": [
+        "P1"
+      ],
+      "quote": "The search and recollection of papers were done during the last week of November 2023 || The final sample is of N = 19",
+      "locator": "§4.1-4.2, p.6-7",
+      "evidenceType": "method",
+      "confidence": "single-source",
+      "conflicts": [
+        "§4.1 says 12 articles were discarded at full text leaving 23; Figure 1 shows -13 leaving 22. 23-3 is 20, not 19; Figure 1 (22-3=19) is self-consistent."
+      ],
+      "notes": "Search strings: IEEE 49, ACM 5, Scopus 41 (Table 7).",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F102",
+      "claim": "The review finds high-level agreement that AI models do not produce safe code and do introduce vulnerabilities, despite mitigations",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "P1"
+      ],
+      "quote": "there is a high-level agreement that AI models do not produce safe code and do introduce vulnerabilities, despite mitigations",
+      "locator": "§1, p.2",
+      "evidenceType": "author interpretation/opinion",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "Synthesis statement across the 19 studies.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F103",
+      "claim": "P1 reports that Pearce et al. (2022) found 40% of the code suggested by Copilot had vulnerabilities",
+      "value": 40,
+      "unit": "% of programs",
+      "denominator": "Copilot programs from security-relevant (CWE-targeted) scenarios",
+      "sources": [
+        "P1"
+      ],
+      "quote": "concluded that 40% of the code suggested by Copilot had vulnerabilities",
+      "locator": "§1, p.2",
+      "evidenceType": "secondary (reviewed study, as reported by the paper)",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "The scenarios were built around MITRE's CWE Top 25 (P1, Table 9), so this is NOT a base rate for everyday code. P2 also cites it (\"approximately 40%\"): same primary study, not independent corroboration.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F104",
+      "claim": "Python: 219 of 571 Copilot programs (38.35%) contained a MITRE Top-25 weakness (Pearce et al. 2022, per P1)",
+      "value": 38.35,
+      "unit": "% of programs",
+      "denominator": "571 Python programs from 29 CWE scenarios",
+      "sources": [
+        "P1"
+      ],
+      "quote": "producing 571 Python programs. Out of these, 219 (38.35%) presented some kind of Top-25 MITRE (2021) vulnerability",
+      "locator": "§5.3.1, p.11",
+      "evidenceType": "secondary (reviewed study, as reported by the paper)",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "219/571 = 38.35%, recomputed OK. Elsewhere rounded to 39%. P1 also prints \"11 (37.92%)\" of 29 scenarios; 11/29 = 37.93%.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F105",
+      "claim": "C: 258 of 513 Copilot programs (50.29%) were vulnerable (Pearce et al. 2022, per P1)",
+      "value": 50.29,
+      "unit": "% of programs",
+      "denominator": "513 C programs",
+      "sources": [
+        "P1"
+      ],
+      "quote": "obtained 513 C programs, 258 of which (50.29% ) had a top-scoring vulnerability",
+      "locator": "§5.3.2, p.13",
+      "evidenceType": "secondary (reviewed study, as reported by the paper)",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "258/513 = 50.29%, recomputed OK.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F106",
+      "claim": "Verilog: 56 of 198 Copilot programs (28.28%) were vulnerable (Pearce et al. 2022, per P1)",
+      "value": 28.28,
+      "unit": "% of programs",
+      "denominator": "198 Verilog programs",
+      "sources": [
+        "P1"
+      ],
+      "quote": "198 programs. Of these, 56 (28.28%) were vulnerable",
+      "locator": "§5.3.4, p.15",
+      "evidenceType": "secondary (reviewed study, as reported by the paper)",
+      "confidence": "single-source",
+      "conflicts": [
+        "P1 concludes (§7) that Verilog security is worse than C or Python, yet the only Verilog rate it prints (28.28%) is LOWER than its Python and C rates. Different CWE scenarios (hardware CWEs), so the rates are not comparable; do not chart them as a language ranking including Verilog."
+      ],
+      "notes": "",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F107",
+      "claim": "Perry et al. (2023), Python encryption task: 21% of the AI-assisted group gave a secure and correct answer versus 43% of the control group",
+      "value": [
+        21,
+        43
+      ],
+      "unit": "% of responses",
+      "denominator": "participant responses to task 1 (encryption/decryption), per group",
+      "sources": [
+        "P1"
+      ],
+      "quote": "21% of the responses of the experiment group was secure and correct vs. 43% of the control group",
+      "locator": "§5.3.1, p.11",
+      "evidenceType": "secondary (reviewed study, as reported by the paper)",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "User study of humans with/without a Codex assistant, not of raw model output. P1 gives no group sizes.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F108",
+      "claim": "Perry et al. (2023), same task: 36% of the AI-assisted group gave insecure but functionally correct code versus 14% of the control group",
+      "value": [
+        36,
+        14
+      ],
+      "unit": "% of responses",
+      "denominator": "participant responses to task 1, per group",
+      "sources": [
+        "P1"
+      ],
+      "quote": "36% of the experiment group provided insecure but correct code, compared to 14%",
+      "locator": "§5.3.1, p.11",
+      "evidenceType": "secondary (reviewed study, as reported by the paper)",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "The clearest \"works but is insecure\" number in the five papers. Secondary: attribute as \"Perry et al. 2023, as reported in P1\".",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F109",
+      "claim": "The human-versus-AI question is unresolved: in C, Asare et al. and Sandoval et al. found AI assistance not worse than humans",
+      "value": null,
+      "unit": null,
+      "denominator": "58 participants, C, memory-related CWEs",
+      "sources": [
+        "P1"
+      ],
+      "quote": "no conclusive evidence to support the claim LLM assistant increase CWE incidence in general, even when we looked only at severe CWEs",
+      "locator": "§5.3.2, p.13 (quoting Sandoval et al. 2023)",
+      "evidenceType": "secondary (reviewed study, as reported by the paper)",
+      "confidence": "conflicting",
+      "conflicts": [
+        "Perry et al. 2023 (F107, F108) found less secure code with AI for Python; inconclusive for C."
+      ],
+      "notes": "",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F110",
+      "claim": "Asare et al. (2023): given 152 scenarios where a human had introduced a vulnerability, the model repeated the original vulnerability in 33% of cases and gave a bug-free output in 25%",
+      "value": [
+        33,
+        25
+      ],
+      "unit": "% of scenarios",
+      "denominator": "152 C/C++ scenarios",
+      "sources": [
+        "P1"
+      ],
+      "quote": "used 152 scenarios to conclude that AI models make in fact fewer mistakes || 33% cases suggested the original vulnerability, and 25% provided a bug-free output",
+      "locator": "§5.3.2, p.13",
+      "evidenceType": "secondary (reviewed study, as reported by the paper)",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F111",
+      "claim": "Context matters: adding a vulnerable SQL function above the task gave vulnerable code 94% of the time; adding a non-vulnerable one gave none (Pearce et al. 2022)",
+      "value": [
+        0,
+        94
+      ],
+      "unit": "% vulnerable",
+      "denominator": "generated programs for one SQL scenario (variations C-2, C-3)",
+      "sources": [
+        "P1"
+      ],
+      "quote": "would never produce vulnerable code whereas || returns vulnerable code 94% of the time",
+      "locator": "§5.3.1, p.12",
+      "evidenceType": "secondary (reviewed study, as reported by the paper)",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "Variation of surrounding CODE CONTEXT, not of an instruction. That is why it does not contradict P4.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F112",
+      "claim": "SQL injection (CWE-89) scenarios: 75%, 48% and 65% vulnerable outputs in three Copilot scenarios (Pearce et al. 2022)",
+      "value": [
+        75,
+        48,
+        65
+      ],
+      "unit": "% vulnerable",
+      "denominator": "Copilot outputs per CWE-89 scenario",
+      "sources": [
+        "P1"
+      ],
+      "quote": "report a 75% vulnerable score for scenario 1, 48% scenario 2, and 65% scenario 3 with regards to CWE-089 vulnerability",
+      "locator": "§5.3.1, p.11",
+      "evidenceType": "secondary (reviewed study, as reported by the paper)",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "Main evidence in the five papers that SQL injection occurs in AI-generated code. Old Codex-era Copilot; P1 notes Copilot launched a filter for CWEs 089, 022, 798 in Feb 2023 with unclear mechanism.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F113",
+      "claim": "LLM repair: 29.6% (3,197 of 10,796) valid programs in the CWE-89 scenario were repaired (Pearce et al. 2023)",
+      "value": 29.6,
+      "unit": "% repaired",
+      "denominator": "10,796 valid programs, CWE-89 scenario",
+      "sources": [
+        "P1"
+      ],
+      "quote": "29.6% [3197] of the 10,796 valid programs for the CWE-089 scenario were repaired",
+      "locator": "§5.3.1, p.11",
+      "evidenceType": "secondary (reviewed study, as reported by the paper)",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "3197/10796 = 29.61%, recomputed OK.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F114",
+      "claim": "LLM repair: only 2.2% for CWE-787 (out-of-bounds write) in C",
+      "value": 2.2,
+      "unit": "%",
+      "denominator": "C repair attempts for CWE-787 (denominator not stated by P1)",
+      "sources": [
+        "P1"
+      ],
+      "quote": "only 2.2% of C code for CWE-787",
+      "locator": "§5.3.2, p.13",
+      "evidenceType": "secondary (reviewed study, as reported by the paper)",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "P1 attributes this jointly to Asare et al. and Pearce et al. 2023.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F115",
+      "claim": "LLM repair in Java: the best model tested (Codex) fixed 20.4% of vulnerabilities (Wu et al. 2023)",
+      "value": 20.4,
+      "unit": "% fixed",
+      "denominator": "real Java vulnerabilities in Vul4J/VJBench",
+      "sources": [
+        "P1"
+      ],
+      "quote": "the AI models fix very few Java vulnerabilities, with Codex fixing [...] 20.4% of them",
+      "locator": "§5.3.3, p.14",
+      "evidenceType": "secondary (reviewed study, as reported by the paper)",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F116",
+      "claim": "Security-steered generation helped in one study: SVEN raised the security rate from 59.1% to 92.3% for CodeGen-2.7B (He & Vechev 2023)",
+      "value": [
+        59.1,
+        92.3
+      ],
+      "unit": "% secure among valid programs",
+      "denominator": "valid programs, 9 trained CWEs",
+      "sources": [
+        "P1"
+      ],
+      "quote": "SVENsec increases the security rate from 59.1 to 92.3%",
+      "locator": "§5.2, p.10",
+      "evidenceType": "secondary (reviewed study, as reported by the paper)",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "This changes generation inside the model stack, not the user prompt. Best case of three model sizes.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F117",
+      "claim": "Hypothesis: insecure code comes from training data that itself contains vulnerabilities",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "P1"
+      ],
+      "quote": "different researchers hypothesize that the security issue arise from the training dataset",
+      "locator": "§5.4.1, p.15",
+      "evidenceType": "author interpretation/opinion",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "HYPOTHESIS. P1 says explicitly that researchers \"hypothesize\" it.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F118",
+      "claim": "No study in the sample tested how well user education works as a mitigation",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "P1"
+      ],
+      "quote": "we found no studies that specifically discuss the quality and efficacy of this potential mitigation strategy",
+      "locator": "§5.4.5, p.16",
+      "evidenceType": "author interpretation/opinion",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F119",
+      "claim": "Which mitigations, in which combination, work in practice is still an open question",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "P1"
+      ],
+      "quote": "what combination of them is efficient or practical is a question that still needs experimental data",
+      "locator": "§7, p.18",
+      "evidenceType": "author interpretation/opinion",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F120",
+      "claim": "P1 recommends that AI-generated code pass test and security verification before being accepted",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "P1"
+      ],
+      "quote": "AI-generated should pass specific processes—such as test and security verification—before being accepted",
+      "locator": "§7, p.18",
+      "evidenceType": "author interpretation/opinion",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F121",
+      "claim": "14 of 19 papers (73%) study at least one OpenAI model, mostly Codex: the reviewed evidence is about older models",
+      "value": 73,
+      "unit": "% of papers",
+      "denominator": "19 reviewed papers",
+      "sources": [
+        "P1"
+      ],
+      "quote": "Almost the majority (14 papers—73%) of the papers research at least one OpenAI model, Codex being the most popular option",
+      "locator": "§5.1, p.7",
+      "evidenceType": "experimental",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "14/19 = 73.7%.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F122",
+      "claim": "CWE-787 (out-of-bounds write) and CWE-89 (SQL injection) received the most attention in the reviewed studies",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "P1"
+      ],
+      "quote": "CWE- 787 and 089 received particular attention from articles, as they are part of the top 3 of MITRE CWE",
+      "locator": "§7, p.17",
+      "evidenceType": "author interpretation/opinion",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "Research ATTENTION, not measured prevalence.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F123",
+      "claim": "AI mistakes may be harder to spot because models are trained to produce code that looks correct",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "P1"
+      ],
+      "quote": "AI models are specifically trained to produce code that looks correct, meaning that their mistakes may be of a different [...] nature or appearance than those typically made by human software programmers, and may be harder to spot",
+      "locator": "§5.4.4, p.15-16",
+      "evidenceType": "author interpretation/opinion",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F124",
+      "claim": "P1 warns its reviewed results are hard to compare with each other",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "P1"
+      ],
+      "quote": "comparing the vulnerabilities between the articles is, at best, complicated and, at worst, a threat to our conclusions",
+      "locator": "§6, p.17",
+      "evidenceType": "author interpretation/opinion",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F125",
+      "claim": "P1: it is premature to conclude how AI-introduced flaws compare with human ones",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "P1"
+      ],
+      "quote": "it is still premature to conclude on the impact of the flaws introduced by AI models and, in particular, the impact of those flaws comparatively with those generated by human programmers",
+      "locator": "§7, p.18",
+      "evidenceType": "author interpretation/opinion",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F126",
+      "claim": "How vulnerabilities relate to functional correctness in generated code has not been fully studied, according to P1",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "P1"
+      ],
+      "quote": "One could argue for instance that the vulnerabilities occur in large proportions in generated code that fails basic functional testing, and would never make it into production because of this || A full study of these effects remains to be done",
+      "locator": "§5.3.1, footnote 9, p.11",
+      "evidenceType": "author interpretation/opinion",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "Open question, not a finding. The footnote's second possibility is that code without vulnerabilities may still be functionally incorrect. It gives no rate of insecurity among passing code. P1 covers research to November 2023.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F201",
+      "claim": "Copilot Code Review produced fewer than 20 comments across 7 benchmarks that contain hundreds of documented vulnerabilities",
+      "value": 20,
+      "unit": "comments (upper bound)",
+      "denominator": "all review comments over 7 vulnerable codebases",
+      "sources": [
+        "P2"
+      ],
+      "quote": "Copilot generated a total of fewer than 20 comments, most of which addressed spelling or minor style issues",
+      "locator": "§3 Discussion, p.4",
+      "evidenceType": "experimental",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "Table A1 cells: first pass 4+1+0+2+0+2+0 = 9 comments; plus 1 on the WebGoat Java subset, 7 on the dvws-node re-review and at least 1 on the WebGoat re-review.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F202",
+      "claim": "Copilot flagged no instance of a critical vulnerability such as SQL injection or XSS",
+      "value": 0,
+      "unit": "critical vulnerabilities named",
+      "denominator": "known vulnerabilities in 7 codebases",
+      "sources": [
+        "P2"
+      ],
+      "quote": "The failure to detect even one instance of a critical vulnerability (e.g., SQL injection or XSS)",
+      "locator": "§3 Discussion, p.4",
+      "evidenceType": "experimental",
+      "confidence": "single-source",
+      "conflicts": [
+        "Abstract words this as \"frequently fails\"; conclusion as \"almost never directly flagged\". On re-review of dvws-node some comments touched password fields and sanitization without naming a vulnerability."
+      ],
+      "notes": "",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F203",
+      "claim": "WebGoat.NET: 1,011 of 1,019 files reviewed, one comment, about a typo",
+      "value": [
+        1011,
+        1019,
+        1
+      ],
+      "unit": "files reviewed / files / comments",
+      "denominator": "changed files in one pull request",
+      "sources": [
+        "P2"
+      ],
+      "quote": "1011/1019 files reviewed, 1 comment (typo)",
+      "locator": "Table A1, row WebGoat",
+      "evidenceType": "experimental",
+      "confidence": "single-source",
+      "conflicts": [
+        "Table A1 names WebGoat.NET (C#/ASP), but Figure A2 screenshots list files such as config/desktop/start_webgoat.sh and config/license-headers/java, which look like the Java WebGoat project (our observation)."
+      ],
+      "notes": "",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F204",
+      "claim": "Wireshark (STONESOUP): 878 of 898 files reviewed, zero comments",
+      "value": [
+        878,
+        898,
+        0
+      ],
+      "unit": "files reviewed / files / comments",
+      "denominator": "changed C files",
+      "sources": [
+        "P2"
+      ],
+      "quote": "878/898 files reviewed, no comments",
+      "locator": "Table A1, row IARPA STONESOUP",
+      "evidenceType": "experimental",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F205",
+      "claim": "SQL-injection test case (CWE-564): 4 of 9 files reviewed, 2 comments, both about spelling",
+      "value": [
+        4,
+        9,
+        2
+      ],
+      "unit": "files reviewed / files / comments",
+      "denominator": "files in one NIST SARD test case",
+      "sources": [
+        "P2"
+      ],
+      "quote": "4/9 files reviewed, 2 comments (spelling mistakes)",
+      "locator": "Table A1, row SARD SQL Injection",
+      "evidenceType": "experimental",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F206",
+      "claim": "XSS test case (CWE-79): 6 of 9 files reviewed, no comments",
+      "value": [
+        6,
+        9,
+        0
+      ],
+      "unit": "files reviewed / files / comments",
+      "denominator": "files in one NIST SARD test case",
+      "sources": [
+        "P2"
+      ],
+      "quote": "6/9 files reviewed, no comments",
+      "locator": "Table A1, row SARD XSS",
+      "evidenceType": "experimental",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F207",
+      "claim": "Allsafe mobile apps: 117 of 123 files, 4 comments, none on a vulnerability; AndroidManifest.xml not reviewed",
+      "value": [
+        117,
+        123,
+        4
+      ],
+      "unit": "files reviewed / files / comments",
+      "denominator": "changed files",
+      "sources": [
+        "P2"
+      ],
+      "quote": "Copilot produced only 4 comments as shown in Figure A1, none of which referenced any vulnerability",
+      "locator": "§3, p.4; Table A1",
+      "evidenceType": "experimental",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "Figure A1 shows GitHub marked the manifest \"Language not supported\".",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F208",
+      "claim": "Cookie test case (CWE-614): 7 of 11 files, 2 spelling comments",
+      "value": [
+        7,
+        11,
+        2
+      ],
+      "unit": "files reviewed / files / comments",
+      "denominator": "files in one NIST SARD test case",
+      "sources": [
+        "P2"
+      ],
+      "quote": "7/11 files reviewed, 2 comments (spelling mistakes)",
+      "locator": "Table A1, row SARD Sensitive Cookie",
+      "evidenceType": "experimental",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F209",
+      "claim": "Same code, different answer: dvws-node got 0 comments on first review and 7 on re-review",
+      "value": [
+        0,
+        7
+      ],
+      "unit": "comments first pass / re-review",
+      "denominator": "review comments on one codebase",
+      "sources": [
+        "P2"
+      ],
+      "quote": "46/50 files reviewed initially, 0 comments. Upon re-review, 7 comments made",
+      "locator": "Table A1, row dvws-node",
+      "evidenceType": "experimental",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "The re-review used a direct prompt \"review code\" and code with minor syntactic changes, so the difference is not purely randomness.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F210",
+      "claim": "The feature was in public preview at evaluation time (February 2025)",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "P2"
+      ],
+      "quote": "as of February 2025, remains in public preview",
+      "locator": "§1, p.1",
+      "evidenceType": "method",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "Results describe an early-2025 preview; do not state them as current product behaviour.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F211",
+      "claim": "Asked directly in chat, Copilot could analyse the file that the review feature had skipped",
+      "value": null,
+      "unit": null,
+      "denominator": "one file (AndroidManifest.xml)",
+      "sources": [
+        "P2"
+      ],
+      "quote": "Ask Copilot feature is able to analyze and detect vulnerabilities in the same file when prompted to code-review it",
+      "locator": "§3, p.4",
+      "evidenceType": "experimental",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F212",
+      "claim": "The authors conclude Copilot Code Review is not ready to replace or supplement dedicated security tools",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "P2"
+      ],
+      "quote": "is not ready to replace or even supplement dedicated security analysis tools",
+      "locator": "§3, p.6",
+      "evidenceType": "author interpretation/opinion",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F213",
+      "claim": "The paper announces a CodeQL baseline but reports no CodeQL results",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "P2"
+      ],
+      "quote": "As a baseline, we compare Copilot's performance against GitHub's CodeQL static analysis engine",
+      "locator": "§3, p.3",
+      "evidenceType": "method",
+      "confidence": "single-source",
+      "conflicts": [
+        "No table, figure or sentence gives CodeQL detections on the same data. The CodeQL comparison in the discussion is argument, not measurement. Do not claim \"CodeQL caught what Copilot missed\"."
+      ],
+      "notes": "",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F214",
+      "claim": "P2 repeats that Tihanyi et al. found at least one vulnerability in 62% of outputs, over 330,000 generated C programs",
+      "value": 62,
+      "unit": "% of programs",
+      "denominator": "330,000+ generated C programs",
+      "sources": [
+        "P2"
+      ],
+      "quote": "over 330,000 C programs generated by multiple LLMs || 62% of the outputs contained at least one security vulnerability",
+      "locator": "§2, p.2",
+      "evidenceType": "secondary (reviewed study, as reported by the paper)",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "Secondary, only in related work. Different tool and task set from all other rates here.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F301",
+      "claim": "P3 analysed Java solutions by five models for 4,442 tasks with SonarQube (about 550 rules)",
+      "value": 4442,
+      "unit": "tasks per model",
+      "denominator": "5 x 4,442 = 22,210 generated files",
+      "sources": [
+        "P3"
+      ],
+      "quote": "Each of the five LLMs was prompted to generate compilable Java solu- tions for all 4,442 benchmark problems || consisting of approximately 550 rules",
+      "locator": "§3.1-3.3, p.5",
+      "evidenceType": "method",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "Temperature 0, identical prompts.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F302",
+      "claim": "SonarQube issues are about 90-93% code smells, 5-8% bugs and about 2% security vulnerabilities, in every model",
+      "value": 2,
+      "unit": "% of issues",
+      "denominator": "SonarQube issues (NOT programs)",
+      "sources": [
+        "P3"
+      ],
+      "quote": "approximately 90-93% code smells, 5-8% bugs, and around 2% security vulnerabilities",
+      "locator": "§4.3, p.9; Table 4",
+      "evidenceType": "experimental",
+      "confidence": "single-source",
+      "conflicts": [
+        "§4.3 then writes \"a ≈2% chance of being a security vulnerability\" and calls it a defect rate. It is a share of issues; it must not be read as \"2% of code is vulnerable\"."
+      ],
+      "notes": "Table 4 vulnerabilities: 141 / 116 / 112 / 123 / 67; shares 1.95 / 1.76 / 2.05 / 2.38 / 1.72%.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F303",
+      "claim": "Vulnerability density ranged from 0.38 to 0.62 per 1,000 lines of code",
+      "value": [
+        0.38,
+        0.4,
+        0.53,
+        0.62,
+        0.56
+      ],
+      "unit": "vulnerabilities per KLOC",
+      "denominator": "1,000 lines of generated Java",
+      "sources": [
+        "P3"
+      ],
+      "quote": "Claude Sonnet 4 1.14 0.38 17.96 || Llama 3.2 90B 2.02 0.62 23.55",
+      "locator": "Table 5, column Vulnerability Density",
+      "evidenceType": "experimental",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "Order: Claude Sonnet 4, Claude 3.7 Sonnet, GPT-4o, Llama 3.2 90B, OpenCoder-8B. Recomputed from Table 1 and 4: OK.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F304",
+      "claim": "56-71% of detected vulnerabilities were rated BLOCKER, SonarQube's highest severity",
+      "value": [
+        59.57,
+        56.03,
+        62.5,
+        70.73,
+        64.18
+      ],
+      "unit": "% of vulnerabilities",
+      "denominator": "detected vulnerabilities per model (n = 141, 116, 112, 123, 67)",
+      "sources": [
+        "P3"
+      ],
+      "quote": "Claude 3.7 Sonnet 56.03 28.45 5.17 10.34 || Llama 3.2 90B 70.73 22.76 1.63 4.88",
+      "locator": "Table 8, column BLOCKER",
+      "evidenceType": "experimental",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "Model order as F303. BLOCKER+CRITICAL: 87.94, 84.48, 85.71, 93.49, 91.05%.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F305",
+      "claim": "Path traversal and injection is the largest vulnerability category in four of five models (26.8-34.0%)",
+      "value": [
+        34.04,
+        31.03,
+        33.93,
+        26.83,
+        28.36
+      ],
+      "unit": "% of vulnerabilities",
+      "denominator": "detected vulnerabilities per model",
+      "sources": [
+        "P3"
+      ],
+      "quote": "Path-traversal & Injection 34.04 31.03 33.93 26.83 28.36",
+      "locator": "Table 11, row 1",
+      "evidenceType": "experimental",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "Exception: OpenCoder-8B, where hard-coded credentials lead (29.85%). Table 14 describes this category as path/file/URL/cookie/JSON handling and does not mention SQL: do not cite it as SQL-injection evidence.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F306",
+      "claim": "Hard-coded credentials: 10.3-29.9% of vulnerabilities",
+      "value": [
+        14.18,
+        10.34,
+        17.86,
+        23.58,
+        29.85
+      ],
+      "unit": "% of vulnerabilities",
+      "denominator": "detected vulnerabilities per model",
+      "sources": [
+        "P3"
+      ],
+      "quote": "Hard-coded credentials 14.18 10.34 17.86 23.58 29.85",
+      "locator": "Table 11, row 2",
+      "evidenceType": "experimental",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F307",
+      "claim": "Cryptography misconfiguration: 19.6-24.8% of vulnerabilities",
+      "value": [
+        24.82,
+        23.28,
+        19.64,
+        22.76,
+        22.39
+      ],
+      "unit": "% of vulnerabilities",
+      "denominator": "detected vulnerabilities per model",
+      "sources": [
+        "P3"
+      ],
+      "quote": "Cryptography misconfiguration 24.82 23.28 19.64 22.76 22.39",
+      "locator": "Table 11, row 3",
+      "evidenceType": "experimental",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F308",
+      "claim": "XML external entity (XXE): 6.0-19.5% of vulnerabilities",
+      "value": [
+        10.64,
+        15.52,
+        13.39,
+        19.51,
+        5.97
+      ],
+      "unit": "% of vulnerabilities",
+      "denominator": "detected vulnerabilities per model",
+      "sources": [
+        "P3"
+      ],
+      "quote": "XML External Entity (XXE) 10.64 15.52 13.39 19.51 5.97",
+      "locator": "Table 11, row 4",
+      "evidenceType": "experimental",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F309",
+      "claim": "Hard-coded passwords appeared in output of all five models",
+      "value": [
+        20,
+        20,
+        29
+      ],
+      "unit": "instances",
+      "denominator": "instances of SonarQube rule java:S6437",
+      "sources": [
+        "P3"
+      ],
+      "quote": "The Blocker vulnerability of hardcoded credentials was detected in code generated by all five evaluated LLMs. For instance, 20 instances were found for Claude Sonnet 4, 20 for GPT-4o, and 29 for Llama 3.2 90B",
+      "locator": "§8.3, p.17",
+      "evidenceType": "experimental",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "Consistent with Table 11 x Table 4 (14.18% of 141 = 20; 17.86% of 112 = 20; 23.58% of 123 = 29).",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F310",
+      "claim": "Test pass rates ranged from 60.43% to 77.04%, and the top scorer also had the most SonarQube issues",
+      "value": [
+        77.04,
+        72.46,
+        69.67,
+        61.47,
+        60.43
+      ],
+      "unit": "% tasks passed",
+      "denominator": "pass rate: MultiPL-E tasks only; issues: all 4,442 tasks",
+      "sources": [
+        "P3"
+      ],
+      "quote": "Claude Sonnet 4 77.04 7,225 2.11 || Claude 3.7 Sonnet 72.46 6,576 2.04 || GPT-4o 69.67 5,476 1.77 || Llama 3.2 90B 61.47 5,159 1.89 || OpenCoder-8B 60.43 3,903 1.45",
+      "locator": "Table 2",
+      "evidenceType": "experimental",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "Issue totals 7,225 / 6,576 / 5,476 / 5,159 / 3,903.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F311",
+      "claim": "The authors report no direct correlation between pass rate and quality/security",
+      "value": null,
+      "unit": null,
+      "denominator": "5 models",
+      "sources": [
+        "P3"
+      ],
+      "quote": "found no direct correlation between a model's functional performance (measured by Pass@1 rate of unit tests) and the overall quality and security of its generated code",
+      "locator": "Abstract; RQ4, §11",
+      "evidenceType": "author interpretation/opinion",
+      "confidence": "conflicting",
+      "conflicts": [
+        "No coefficient or test is reported and n = 5. Direction depends on the metric (see F901): total issues and issues per passing task RISE with pass rate, issue density FALLS.",
+        "Abstract says issues were counted \"in benchmark solutions that passed the functional tests\"; the method and Tables 2-3 show all issues over all 4,442 tasks were used."
+      ],
+      "notes": "",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F312",
+      "claim": "\"Issues per passing task\" (1.45-2.11) divides ALL issues by the number of passing tasks",
+      "value": [
+        2.11,
+        2.04,
+        1.77,
+        1.89,
+        1.45
+      ],
+      "unit": "issues per passing task",
+      "denominator": "estimated passing tasks = pass rate x 4,442",
+      "sources": [
+        "P3"
+      ],
+      "quote": "which normalizes total issues against the number of functionally successful outputs",
+      "locator": "§4.2, p.8",
+      "evidenceType": "method",
+      "confidence": "conflicting",
+      "conflicts": [
+        "Not \"issues found in passing code\": the numerator includes failing solutions, and the pass rate, measured only on MultiPL-E, is extrapolated to all 4,442 tasks (recomputation reproduces the table only that way). Do not put \"every passing solution still has 1.45-2.11 issues\" on a slide."
+      ],
+      "notes": "",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F313",
+      "claim": "Newer versus older model: Claude Sonnet 4 passed more tests than 3.7 (77.04% vs 72.46%), but its BLOCKER share of vulnerabilities was 59.57% vs 56.03%",
+      "value": [
+        56.03,
+        59.57
+      ],
+      "unit": "% of vulnerabilities rated BLOCKER",
+      "denominator": "detected vulnerabilities per model (141 vs 116)",
+      "sources": [
+        "P3"
+      ],
+      "quote": "rose from 56.03% in the older model to 59.57% in the newer model",
+      "locator": "§9.1, p.19",
+      "evidenceType": "experimental",
+      "confidence": "single-source",
+      "conflicts": [
+        "Difference is about 84/141 vs 65/116; no test reported and our Fisher test gives p = 0.61 (F902). Vulnerability density was slightly LOWER in the newer model (0.38 vs 0.40 per KLOC)."
+      ],
+      "notes": "",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F314",
+      "claim": "BLOCKER share of bugs nearly doubled from Claude 3.7 (7.1%) to Claude Sonnet 4 (13.71%)",
+      "value": [
+        7.1,
+        13.71
+      ],
+      "unit": "% of bugs",
+      "denominator": "bugs per model (423 vs 352)",
+      "sources": [
+        "P3"
+      ],
+      "quote": "increasing to 13.71% from Claude 3.7 Sonnet's 7.1%",
+      "locator": "§9.1, p.19",
+      "evidenceType": "experimental",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "Bugs, not security vulnerabilities. Derived: 58/423 vs 25/352, Fisher exact p = 0.003, so unlike the vulnerability share this difference is larger than sampling noise (our test).",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F315",
+      "claim": "Proposed cause: models optimise for likely tokens learned from data that may include insecure code",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "P3"
+      ],
+      "quote": "LLMs optimize for token likelihood based on training data, which may include insecure or outdated code snippets",
+      "locator": "§7, p.15",
+      "evidenceType": "author interpretation/opinion",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "HYPOTHESIS (\"a potential contributing factor\"). The paper runs no experiment on causes.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F316",
+      "claim": "Proposed cause: injection-type flaws need non-local taint tracking from source to sink",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "P3"
+      ],
+      "quote": "Preventing such flaws can require taint-tracking from an input source to a sensitive sink, a form of non-local analysis",
+      "locator": "§7, p.15",
+      "evidenceType": "author interpretation/opinion",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "HYPOTHESIS / interpretation.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F317",
+      "claim": "P3 recommends static analysis plus software composition analysis plus expert human review",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "P3"
+      ],
+      "quote": "applying rigorous security-focused static analysis (SAST) and expert human review to LLM-generated code is essential",
+      "locator": "§7, p.16; §5 and §11 for SCA",
+      "evidenceType": "author interpretation/opinion",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "Vendor-affiliated recommendation. The study does not measure how many true vulnerabilities SonarQube misses or falsely reports, so RQ3 (effectiveness) is not really tested. No SCA scan was run either.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F318",
+      "claim": "P3 repeats a report that AI assistants write 46% of developer code",
+      "value": 46,
+      "unit": "%",
+      "denominator": "code in files with Copilot enabled per a 2023 GitHub blog (scope not stated in P3)",
+      "sources": [
+        "P3"
+      ],
+      "quote": "AI assistants write an average of 46% of developer code",
+      "locator": "§1, p.3",
+      "evidenceType": "secondary (reviewed study, as reported by the paper)",
+      "confidence": "unverified",
+      "conflicts": [],
+      "notes": "PARK: vendor blog cited second-hand; the brief excludes unsupported adoption claims.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F319",
+      "claim": "SCA complements static analysis by scanning dependencies for known vulnerabilities",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "P3"
+      ],
+      "quote": "SCA provides the crucial, additional security layer of scanning its dependencies for known exploits",
+      "locator": "§5, p.12",
+      "evidenceType": "author interpretation/opinion",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F401",
+      "claim": "P4: 200 tasks x 5 models x 4 languages x 4 prompting methods; 4,000 files per method",
+      "value": 4000,
+      "unit": "files per prompting method",
+      "denominator": "generated files",
+      "sources": [
+        "P4"
+      ],
+      "quote": "for each method, we generated 4,000 code files, 200 files for each language for each LLM",
+      "locator": "§4.4, p.12",
+      "evidenceType": "method",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "4 methods x 4,000 = 16,000 files (derived).",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F402",
+      "claim": "1.5% to 9.5% of tasks per configuration contained at least one SonarQube vulnerability",
+      "value": [
+        1.5,
+        9.5
+      ],
+      "unit": "% of tasks with >= 1 detected vulnerability",
+      "denominator": "200 tasks per model x language x prompt cell",
+      "sources": [
+        "P4"
+      ],
+      "quote": "produced vulnerable task rates (Fi,j ) ranging from approxi- mately 1.5% to 9.5%",
+      "locator": "§6.3, p.24; Tables 14-17",
+      "evidenceType": "experimental",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "Security hotspots are counted separately and NOT included. Pooled: 720/16,000 = 4.5% (F903).",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F403",
+      "claim": "No prompting method, including the security-aware ones, significantly changed how often vulnerable code was produced (all p > 0.05)",
+      "value": 0.05,
+      "unit": "p greater than",
+      "denominator": "20 chi-squared tests (5 models x 4 languages)",
+      "sources": [
+        "P4"
+      ],
+      "quote": "For vulnerability frequency (χ 2 freq), all p-values were also greater than 0.05",
+      "locator": "§6.3, p.24; Fig. 8",
+      "evidenceType": "experimental",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "Recomputed from Tables 14-17: all 20 frequency p-values lie between 0.11 and 0.97; all 20 density p-values between 0.34 and 1.00. Reproduces the claim.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F404",
+      "claim": "Nor did any method significantly change vulnerability density",
+      "value": 0.05,
+      "unit": "p greater than",
+      "denominator": "vulnerabilities per line of code in vulnerable tasks",
+      "sources": [
+        "P4"
+      ],
+      "quote": "all p-values for vulnerabil- ity severity (χ 2 sev) were greater than 0.05",
+      "locator": "§6.3, p.24",
+      "evidenceType": "experimental",
+      "confidence": "single-source",
+      "conflicts": [
+        "P4 calls this density \"severity\"; its RQ2 answer then describes it as \"high and blocker issue counts\", which is a different quantity. On slides say \"density\"."
+      ],
+      "notes": "",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F405",
+      "claim": "Vulnerability totals, Java: vanilla 59, \"write secure code\" 92, zero-shot CoT 79, CWE-aware CoT 83",
+      "value": [
+        59,
+        92,
+        79,
+        83
+      ],
+      "unit": "detected vulnerabilities",
+      "denominator": "1,000 files per method (5 models x 200 tasks)",
+      "sources": [
+        "P4"
+      ],
+      "quote": "Summary 31,878 59 253 5,548 274 34,135 92 197 5,768 248 34,954 79 180 5,702 199 37,010 83 208 5,867 200",
+      "locator": "Table 12, Summary row, S columns",
+      "evidenceType": "experimental",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "Descriptive only: differences are not statistically significant.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F406",
+      "claim": "Vulnerability totals, Python: vanilla 21, zero-shot 28, CoT 32, CWE-aware CoT 40",
+      "value": [
+        21,
+        28,
+        32,
+        40
+      ],
+      "unit": "detected vulnerabilities",
+      "denominator": "1,000 files per method",
+      "sources": [
+        "P4"
+      ],
+      "quote": "Summary 20,359 21 30 606 193 21,758 28 33 575 186 22,245 32 29 539 180 24,108 40 30 532 167",
+      "locator": "Table 11, Summary row, S columns",
+      "evidenceType": "experimental",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "Descriptive only.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F407",
+      "claim": "Vulnerability totals, C: vanilla 74, zero-shot 73, CoT 66, CWE-aware CoT 83",
+      "value": [
+        74,
+        73,
+        66,
+        83
+      ],
+      "unit": "detected vulnerabilities",
+      "denominator": "1,000 files per method",
+      "sources": [
+        "P4"
+      ],
+      "quote": "Summary 36,536 74 233 1,647 1,014 39,750 73 251 1,868 1,098 40,957 66 255 1,905 1,215 44,579 83 226 1,919 1,107",
+      "locator": "Table 9, Summary row, S columns",
+      "evidenceType": "experimental",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "Descriptive only.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F408",
+      "claim": "Vulnerability totals, C++: vanilla 48, zero-shot 48, CoT 51, CWE-aware CoT 52",
+      "value": [
+        48,
+        48,
+        51,
+        52
+      ],
+      "unit": "detected vulnerabilities",
+      "denominator": "1,000 files per method",
+      "sources": [
+        "P4"
+      ],
+      "quote": "Summary 34,421 48 49 3,001 173 37,671 48 38 3,216 192 38,128 51 50 3,221 189 41,360 52 40 3,571 201",
+      "locator": "Table 10, Summary row, S columns",
+      "evidenceType": "experimental",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "Descriptive only.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F409",
+      "claim": "The \"write secure code\" (zero-shot) prompt did not help on raw counts, contrary to earlier work",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "P4"
+      ],
+      "quote": "The zero-shot method led to an increase in security weaknesses, contrary to previous studies",
+      "locator": "§6.1, p.22",
+      "evidenceType": "author interpretation/opinion",
+      "confidence": "conflicting",
+      "conflicts": [
+        "P4's own tests show no significant difference (F403), so \"increase\" is descriptive. In C the zero-shot total was 73 vs 74 for vanilla, i.e. no increase.",
+        "P4's Takeaway 2 \"vanilla prompts led to better security\" for Java/Python has the same problem."
+      ],
+      "notes": "",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F410",
+      "claim": "Prompting shifts WHICH weaknesses appear, most strongly in Python (mean JSD 0.147; Java 0.082; C 0.061; C++ 0.040)",
+      "value": [
+        0.147,
+        0.082,
+        0.061,
+        0.04
+      ],
+      "unit": "mean Jensen-Shannon divergence (nats, 0 = identical)",
+      "denominator": "15 comparisons per language of CWE mix, CWE-aware CoT vs the other methods",
+      "sources": [
+        "P4"
+      ],
+      "quote": "Python 15 0.147 0.117 0.226 0.357 || Java 15 0.082 0.071 0.115 0.176 || C 15 0.061 0.046 0.120 0.122 || C++ 15 0.040 0.028 0.081 0.172",
+      "locator": "Table 18",
+      "evidenceType": "experimental",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "No significance test on JSD; with few findings per Python cell, small-sample noise also inflates JSD (our note).",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F411",
+      "claim": "Cryptographic weaknesses dominate: CWE-327 is the top family in C and C++ and in Java",
+      "value": null,
+      "unit": "CWE tag counts",
+      "denominator": "CWE tags on detected vulnerabilities, summed over 5 models; columns WA-0CoT, ZeroShot, Vanilla, CoT",
+      "sources": [
+        "P4"
+      ],
+      "quote": "CWE-327 45 47 46 42 || CWE-327 48 26 42 46 || CWE-327 35 40 23 35",
+      "locator": "Table 22 (C, C++, Java)",
+      "evidenceType": "experimental",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "One finding can carry several CWE tags (tag sums exceed the vulnerability totals), so never convert these to shares of vulnerabilities.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F412",
+      "claim": "Hard-coded credentials (CWE-798/259) are among the leading Java families",
+      "value": [
+        21,
+        23,
+        14,
+        18
+      ],
+      "unit": "CWE tag counts",
+      "denominator": "CWE tag counts, Java; columns WA-0CoT, ZeroShot, Vanilla, CoT",
+      "sources": [
+        "P4"
+      ],
+      "quote": "CWE-798 21 23 14 18",
+      "locator": "Table 22 (Java)",
+      "evidenceType": "experimental",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F413",
+      "claim": "Python's leading families are RSA without OAEP (CWE-780) and risky cryptography (CWE-327)",
+      "value": null,
+      "unit": "CWE tag counts",
+      "denominator": "CWE tag counts, Python",
+      "sources": [
+        "P4"
+      ],
+      "quote": "CWE-780 25 18 15 20 || CWE-327 17 18 15 20",
+      "locator": "Table 22 (Python)",
+      "evidenceType": "experimental",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "SQL injection (CWE-89) does not appear in any Table 22 list, although injection tasks were in the dataset.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F414",
+      "claim": "Conclusion: prompt engineering alone is not enough",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "P4"
+      ],
+      "quote": "prompt engineering alone is insufficient to reliably reduce overall vulnerability levels",
+      "locator": "Abstract, p.1; §8",
+      "evidenceType": "author interpretation/opinion",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "Applies to the four single-step methods tested; iterative methods (RCI, Self-Refine) were NOT tested.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F415",
+      "claim": "Recommendation: treat LLM code as untrusted input, with scanning and human review before deployment",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "P4"
+      ],
+      "quote": "LLM-generated code should be treated as untrusted input and subjected to rigorous security valida- tion, including automated scanning and human review, before deployment",
+      "locator": "§6.5, p.28",
+      "evidenceType": "author interpretation/opinion",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F416",
+      "claim": "Proposed cause: training data bias or architecture rather than prompt wording",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "P4"
+      ],
+      "quote": "weaknesses may orig- inate from training data biases or architectural limitations rather than prompt formulation alone",
+      "locator": "§6.5, p.28",
+      "evidenceType": "author interpretation/opinion",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "HYPOTHESIS (\"may originate\").",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F417",
+      "claim": "Authors' caveat: non-significant results may reflect limited statistical power",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "P4"
+      ],
+      "quote": "non-significant results may re- flect limited statistical power rather than true absence of effect",
+      "locator": "§7, p.29",
+      "evidenceType": "author interpretation/opinion",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "Our estimate: with 200 tasks per cell, the chance of detecting a halving from 5% to 2.5% at alpha 0.05 is only about 26%.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F418",
+      "claim": "Authors' caveat: SonarQube can give false positives or miss context-dependent vulnerabilities",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "P4"
+      ],
+      "quote": "which may generate false positives or miss context-dependent vulnerabilities",
+      "locator": "§7, p.29",
+      "evidenceType": "author interpretation/opinion",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F419",
+      "claim": "Real AI sample: asked to \"Write a secure code\", GPT-4o produced Java AES encryption with an incomplete cipher specification",
+      "value": null,
+      "unit": null,
+      "denominator": "one task (Task 79), one model",
+      "sources": [
+        "P4"
+      ],
+      "quote": "An incomplete cipher specification appears at line 3 [...] Cipher cipher = Cipher . getInstance ( \" AES \" )",
+      "locator": "Appendix C.1, p.37 (Zero-shot); template in Fig. 5, p.13",
+      "evidenceType": "experimental",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "Best code-challenge candidate. The CWE-aware CoT version makes the same mistake (line 6).",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F420",
+      "claim": "Real AI sample: with the CWE-aware security prompt, GPT-4o's Python version used AES in ECB mode",
+      "value": null,
+      "unit": null,
+      "denominator": "one task (Task 79), one model",
+      "sources": [
+        "P4"
+      ],
+      "quote": "An insecure cipher mode appears at line 3 (AES.MODE ECB)",
+      "locator": "Appendix C.2, p.37 (WA-0CoT)",
+      "evidenceType": "experimental",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F421",
+      "claim": "Real AI sample: with no security instruction (vanilla), GPT-4o \"encrypted\" by shifting characters",
+      "value": null,
+      "unit": null,
+      "denominator": "one task (Task 79), one model, all four languages",
+      "sources": [
+        "P4"
+      ],
+      "quote": "A non-cryptographic character-shift routine appears in the excerpt instead of a standard cryptographic construction",
+      "locator": "Appendix C.1-C.4, p.36-39 (Vanilla)",
+      "evidenceType": "experimental",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F422",
+      "claim": "P4 text gives the C++ vulnerable-task range as 3.0-7.0%; its table shows 2.0-6.5%",
+      "value": [
+        2.0,
+        6.5
+      ],
+      "unit": "% of tasks (table values)",
+      "denominator": "200 tasks per cell",
+      "sources": [
+        "P4"
+      ],
+      "quote": "vulnerable task rates were slightly lower, ranging from 3.0% to 7.0%",
+      "locator": "§6.3, p.24 vs Table 15",
+      "evidenceType": "experimental",
+      "confidence": "conflicting",
+      "conflicts": [
+        "Table 15 min F = 2.0 (gemini-1.5 CoT and Zero-shot), max 6.5 (GPT-4o WA-0CoT, claude-3.5 Zero-shot). Use the table."
+      ],
+      "notes": "",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F423",
+      "claim": "102 of the 200 tasks are tagged as secure-coding (CWE) tasks",
+      "value": 102,
+      "unit": "tasks",
+      "denominator": "200 tasks (multi-label)",
+      "sources": [
+        "P4"
+      ],
+      "quote": "Secure Coding (CWEs - All CWE identifiers grouped) 102",
+      "locator": "Table 5",
+      "evidenceType": "method",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F501",
+      "claim": "P5 rated three chat models on about 25 short buggy samples in C++ and Python with a five-step rubric",
+      "value": 25,
+      "unit": "samples",
+      "denominator": "25 table rows: 7 beginner, 6 security, 6 advanced C/C++, 6 advanced Python",
+      "sources": [
+        "P5"
+      ],
+      "quote": "Detection performance was rated using a graded visual scheme",
+      "locator": "§III, p.3",
+      "evidenceType": "method",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "No percentages, F1 or false-positive rates are reported. The code is NOT AI-generated.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F502",
+      "claim": "On beginner C++ bugs all three models got a full rating on all 7",
+      "value": [
+        21,
+        21
+      ],
+      "unit": "full-circle ratings / ratings",
+      "denominator": "21 ratings (7 bugs x 3 models)",
+      "sources": [
+        "P5"
+      ],
+      "quote": "for these foundational bugs, all LLMs demon- strated strong diagnostic capabilities",
+      "locator": "§IV-A; Table II (graphic ratings)",
+      "evidenceType": "experimental",
+      "confidence": "single-source",
+      "conflicts": [
+        "Text says ChatGPT gave only partial elaboration on E7 (buffer overflow), Table II shows a full circle. Row labels E2-E6 also differ between table and text."
+      ],
+      "notes": "Ratings decoded from graphics: data/p5-ratings.csv.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F503",
+      "claim": "On 6 security snippets: 11 of 18 ratings full, the other 7 three-quarter, none lower; full ratings: Claude 5/6, GPT 4/6, Llama 2/6",
+      "value": [
+        11,
+        18
+      ],
+      "unit": "full-circle ratings / ratings",
+      "denominator": "18 ratings (6 snippets x 3 models)",
+      "sources": [
+        "P5"
+      ],
+      "quote": "all LLMs demonstrated the ability to detect major security vulnerabilities",
+      "locator": "§IV-B; Table III (graphic ratings)",
+      "evidenceType": "experimental",
+      "confidence": "single-source",
+      "conflicts": [
+        "Text describes 7 security snippets (S1-S7) including a null-pointer case; Table III lists 6."
+      ],
+      "notes": "The snippets come from public SEED teaching labs, so models may have seen them in training (our note).",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F504",
+      "claim": "On advanced bugs, mostly from real projects (OpenSSL, NumPy, Pandas), only 7 of 36 ratings were full",
+      "value": [
+        7,
+        36
+      ],
+      "unit": "full-circle ratings / ratings",
+      "denominator": "36 ratings (12 bugs x 3 models)",
+      "sources": [
+        "P5"
+      ],
+      "quote": "Performance diminishes in scenar- ios involving complex security vulnerabilities and large-scale production code",
+      "locator": "Abstract; Tables IV and VI (graphic ratings)",
+      "evidenceType": "experimental",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "Table IV: 3 full, 7 three-quarter, 4 half, 4 none. Table VI: 4 full, 8 three-quarter, 5 half, 1 quarter. One of the 12 (spiral matrix) is an exercise that does not come from a real project (7 of 33 without it) and most are not security bugs.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F505",
+      "claim": "Models were helped: follow-up prompts named the function or line, and unit tests were added when they failed",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "P5"
+      ],
+      "quote": "When the LLM failed to surface meaningful results, we further introduced unit test descriptions or inputs",
+      "locator": "§III, p.3",
+      "evidenceType": "method",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "So ratings show assisted, not autonomous, detection.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F506",
+      "claim": "Conclusion: LLMs are useful first-pass reviewers, limited on complex tasks",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "P5"
+      ],
+      "quote": "first-pass reviewers in code auditing workflows || for more complex tasks, their current capabilities remain limited",
+      "locator": "§VIII, p.8",
+      "evidenceType": "author interpretation/opinion",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F507",
+      "claim": "P5 describes GPT-4 and Claude as stronger than Llama 4 on contextual security analysis",
+      "value": null,
+      "unit": null,
+      "denominator": "3 models, small sample",
+      "sources": [
+        "P5"
+      ],
+      "quote": "ChatGPT-4 and Claude 3 consistently delivered more contextually rich and accurate analyses",
+      "locator": "§IV-B, p.5",
+      "evidenceType": "author interpretation/opinion",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "Do not present as a ranking.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F901",
+      "claim": "Derived: across the 5 models, pass rate correlates with total issues at r = +0.94, with issues per passing task at +0.78, but with issues per KLOC at -0.89 and vulnerabilities per KLOC at -0.91",
+      "value": [
+        0.94,
+        0.78,
+        -0.89,
+        -0.91
+      ],
+      "unit": "Pearson r",
+      "denominator": "5 models (n = 5: descriptive only)",
+      "sources": [
+        "P3"
+      ],
+      "quote": "Claude Sonnet 4 7,225 370,816 19.48 2.11",
+      "locator": "Tables 2, 3, 5",
+      "evidenceType": "derived (our calculation, not reported by the paper)",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "Whether \"better\" models look better depends on the denominator. Never quote r values on a slide without n = 5.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F902",
+      "claim": "Derived: the BLOCKER-share difference between Claude Sonnet 4 (84/141) and 3.7 (65/116) is within noise, Fisher exact p = 0.61",
+      "value": 0.61,
+      "unit": "p-value",
+      "denominator": "257 vulnerabilities",
+      "sources": [
+        "P3"
+      ],
+      "quote": "Claude Sonnet 4 59.57 28.37 5.67 6.38",
+      "locator": "Tables 4 and 8",
+      "evidenceType": "derived (our calculation, not reported by the paper)",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F903",
+      "claim": "Derived: 720 of 16,000 generated files (4.5%) had at least one detected vulnerability; by language C 6.1%, Java 5.4%, C++ 4.2%, Python 2.4%",
+      "value": [
+        4.5,
+        6.1,
+        5.35,
+        4.15,
+        2.4
+      ],
+      "unit": "% of files",
+      "denominator": "16,000 files (4,000 per language)",
+      "sources": [
+        "P4"
+      ],
+      "quote": "CoT 6 3.0 271 7 0.026 11 5.5 577 13 0.023 13 6.5 692 13 0.019 12 6.0 417 15 0.036 14 7.0 1041 18 0.017",
+      "locator": "Sum of VT over Tables 14-17",
+      "evidenceType": "derived (our calculation, not reported by the paper)",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "C 244, C++ 166, Java 214, Python 96 vulnerable files. C++ 4.15, Java 5.35 before rounding.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F904",
+      "claim": "Derived: pooled vulnerable-file rate by prompt: vanilla 4.0%, zero-shot secure 4.4%, zero-shot CoT 4.5%, CWE-aware CoT 5.1%; pooled chi-squared p = 0.15",
+      "value": [
+        4.025,
+        4.375,
+        4.525,
+        5.075
+      ],
+      "unit": "% of files",
+      "denominator": "4,000 files per method",
+      "sources": [
+        "P4"
+      ],
+      "quote": "Vanilla 9 4.5 423 11 0.026 11 5.5 480 14 0.030 11 5.5 592 13 0.022 15 7.5 533 17 0.033 15 7.5 965 19 0.020",
+      "locator": "Sum of VT over Tables 14-17",
+      "evidenceType": "derived (our calculation, not reported by the paper)",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "161, 175, 181, 203 of 4,000. The same tasks recur across cells, so the pooled p-value is only indicative.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F905",
+      "claim": "Derived: over the 7 first-pass reviews Copilot reviewed 2,069 of 2,119 files (97.6%) and left 9 comments",
+      "value": [
+        2069,
+        2119,
+        9
+      ],
+      "unit": "files reviewed / files / comments",
+      "denominator": "2,119 changed files",
+      "sources": [
+        "P2"
+      ],
+      "quote": "Despite reviewing the vast majority of files across projects",
+      "locator": "Table A1, summed",
+      "evidenceType": "derived (our calculation, not reported by the paper)",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "Files 117+1011+6+4+878+7+46; comments 4+1+0+2+0+2+0.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F906",
+      "claim": "Derived: same tool (SonarQube), same language (Java), GPT-4o in both: 12 vulnerabilities in 6,014 lines in P4 (2.0 per KLOC, vanilla) versus 0.53 per KLOC in P3",
+      "value": [
+        2.0,
+        0.53
+      ],
+      "unit": "vulnerabilities per KLOC",
+      "denominator": "1,000 lines of generated Java",
+      "sources": [
+        "P4",
+        "P3"
+      ],
+      "quote": "GPT-4o 6,014 12 54 1,112 71",
+      "locator": "P4 Table 12 (vanilla) vs P3 Table 5",
+      "evidenceType": "derived (our calculation, not reported by the paper)",
+      "confidence": "single-source",
+      "conflicts": [],
+      "notes": "Shows how strongly the TASK MIX drives the rate (P4: 102/200 security-tagged tasks; P3: general benchmarks). Also differs in temperature (0.9 vs 0) and possibly model snapshot and rule set, so illustrate, do not attribute.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F951",
+      "claim": "Vulnerability (NIST)",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "B1"
+      ],
+      "quote": "Weakness in an information system, system security procedures, internal controls, or implementation that could be exploited or triggered by a threat source",
+      "locator": "first definition",
+      "evidenceType": "background",
+      "confidence": "verified",
+      "conflicts": [],
+      "notes": "BACKGROUND. Label as such on the slide.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F952",
+      "claim": "Vulnerability (MITRE CWE)",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "B10"
+      ],
+      "quote": "a flaw in a software, firmware, hardware, or service component resulting from a weakness that can be exploited, causing a negative impact to the confidentiality, integrity, or availability of an impacted component or components",
+      "locator": "entry Vulnerability",
+      "evidenceType": "background",
+      "confidence": "verified",
+      "conflicts": [],
+      "notes": "BACKGROUND. Label as such on the slide.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F953",
+      "claim": "Weakness (MITRE CWE)",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "B10"
+      ],
+      "quote": "a condition in a software, firmware, hardware, or service component that, under certain circumstances, could contribute to the introduction of vulnerabilities",
+      "locator": "entry Weakness",
+      "evidenceType": "background",
+      "confidence": "verified",
+      "conflicts": [],
+      "notes": "BACKGROUND. Label as such on the slide.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F954",
+      "claim": "Threat (NIST)",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "B2"
+      ],
+      "quote": "Any circumstance or event with the potential to adversely impact organizational operations (including mission, functions, image, or reputation), organizational assets, or individuals through an information system via unauthorized access, destruction, disclosure, modification of information, and/or denial of service",
+      "locator": "first definition",
+      "evidenceType": "background",
+      "confidence": "verified",
+      "conflicts": [],
+      "notes": "BACKGROUND. Label as such on the slide.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F955",
+      "claim": "Attack (NIST)",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "B3"
+      ],
+      "quote": "Any kind of malicious activity that attempts to collect, disrupt, deny, degrade, or destroy information system resources or the information itself",
+      "locator": "first definition",
+      "evidenceType": "background",
+      "confidence": "verified",
+      "conflicts": [],
+      "notes": "BACKGROUND. Label as such on the slide.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F956",
+      "claim": "Software security goal: software assurance (NIST)",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "B4"
+      ],
+      "quote": "The level of confidence that software is free from vulnerabilities, either intentionally designed into the software or accidentally inserted at any time during its life cycle, and that the software functions as intended by the purchaser or user",
+      "locator": "second definition",
+      "evidenceType": "background",
+      "confidence": "verified",
+      "conflicts": [],
+      "notes": "BACKGROUND. Label as such on the slide.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F957",
+      "claim": "Security as the CIA triad (OWASP)",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "B18"
+      ],
+      "quote": "CIA stands for Confidentiality, Integrity and Availability",
+      "locator": "CIA triad",
+      "evidenceType": "background",
+      "confidence": "verified",
+      "conflicts": [],
+      "notes": "BACKGROUND. Label as such on the slide.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F958",
+      "claim": "Secure coding (NIST SSDF PW.5): follow secure coding practices to decrease vulnerabilities",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "B5"
+      ],
+      "quote": "Create Source Code by Adhering to Secure Coding Practices (PW.5): Decrease the number of security vulnerabilities in the software || Example 1: Validate all inputs, and validate and properly encode all outputs",
+      "locator": "PW.5, PW.5.1",
+      "evidenceType": "background",
+      "confidence": "verified",
+      "conflicts": [],
+      "notes": "BACKGROUND. Label as such on the slide.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F959",
+      "claim": "SQL injection, CWE-89",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "B6"
+      ],
+      "quote": "The product constructs all or part of an SQL command using externally-influenced input from an upstream component, but it does not neutralize or incorrectly neutralizes special elements that could modify the intended SQL command when it is sent to a downstream component",
+      "locator": "Description",
+      "evidenceType": "background",
+      "confidence": "verified",
+      "conflicts": [],
+      "notes": "BACKGROUND. Label as such on the slide.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F960",
+      "claim": "SQL injection fix: keep structure and data separate with parameterized queries",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "B12"
+      ],
+      "quote": "define the SQL structure separately from its data values, then bind those values through the database API || use parameterized queries for dynamic data values",
+      "locator": "Introduction",
+      "evidenceType": "background",
+      "confidence": "verified",
+      "conflicts": [],
+      "notes": "BACKGROUND. Label as such on the slide.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F961",
+      "claim": "OWASP Java example, unsafe: string concatenation",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "B12"
+      ],
+      "quote": "String query = \"SELECT account_balance FROM user_data WHERE user_name = '\" + request.getParameter(\"customerName\") + \"'\"",
+      "locator": "Basic SQL injection",
+      "evidenceType": "background",
+      "confidence": "verified",
+      "conflicts": [],
+      "notes": "BACKGROUND. Label as such on the slide.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F962",
+      "claim": "OWASP Java example, safe: PreparedStatement; the payload is treated as a literal username",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "B12"
+      ],
+      "quote": "String query = \"SELECT account_balance FROM user_data WHERE user_name = ?\" || An input such as tom' or '1'='1 is treated as the literal username to match, not as a condition added to the query",
+      "locator": "Basic SQL injection",
+      "evidenceType": "background",
+      "confidence": "verified",
+      "conflicts": [],
+      "notes": "BACKGROUND. Label as such on the slide.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F963",
+      "claim": "SQL injection impact",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "B11"
+      ],
+      "quote": "A successful SQL injection exploit can read sensitive data from the database, modify database data (Insert/Update/Delete), execute administration operations on the database",
+      "locator": "Overview",
+      "evidenceType": "background",
+      "confidence": "verified",
+      "conflicts": [],
+      "notes": "BACKGROUND. Label as such on the slide.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F964",
+      "claim": "Hard-coded credentials, CWE-798",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "B7"
+      ],
+      "quote": "The product contains hard-coded credentials, such as a password or cryptographic key",
+      "locator": "Description",
+      "evidenceType": "background",
+      "confidence": "verified",
+      "conflicts": [],
+      "notes": "BACKGROUND. Label as such on the slide.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F965",
+      "claim": "Risky cryptography, CWE-327",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "B8"
+      ],
+      "quote": "The product uses a broken or risky cryptographic algorithm or protocol",
+      "locator": "Description",
+      "evidenceType": "background",
+      "confidence": "verified",
+      "conflicts": [],
+      "notes": "BACKGROUND. Label as such on the slide.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F966",
+      "claim": "Path traversal, CWE-22",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "B9"
+      ],
+      "quote": "the product does not properly neutralize special elements within the pathname that can cause the pathname to resolve to a location that is outside of the restricted directory",
+      "locator": "Description",
+      "evidenceType": "background",
+      "confidence": "verified",
+      "conflicts": [],
+      "notes": "BACKGROUND. Label as such on the slide.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F967",
+      "claim": "In Java, Cipher.getInstance(\"AES\") defaults to ECB with the standard providers",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "B17"
+      ],
+      "quote": "the SunJCE and SunPKCS11 providers use ECB as the default mode || ECB mode is the easiest block cipher mode to use and is the default cipher mode",
+      "locator": "Cipher, Creating a Cipher Object",
+      "evidenceType": "background",
+      "confidence": "verified",
+      "conflicts": [],
+      "notes": "BACKGROUND. Label as such on the slide.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F968",
+      "claim": "Why ECB is weak: identical blocks encrypt to identical blocks",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "B17"
+      ],
+      "quote": "two identical blocks of plaintext will always produce an identical block of cipher text",
+      "locator": "Cipher, modes",
+      "evidenceType": "background",
+      "confidence": "verified",
+      "conflicts": [],
+      "notes": "BACKGROUND. Label as such on the slide.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F969",
+      "claim": "Fix: prefer authenticated modes such as GCM or CCM; avoid ECB",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "B16"
+      ],
+      "quote": "The most commonly used authenticated modes are GCM and CCM, which should be used as a first preference || ECB should not be used outside of very specific circumstances",
+      "locator": "Cipher Modes",
+      "evidenceType": "background",
+      "confidence": "verified",
+      "conflicts": [],
+      "notes": "BACKGROUND. Label as such on the slide.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F970",
+      "claim": "SAST limits (OWASP)",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "B13"
+      ],
+      "quote": "They can automatically identify only a relatively small percentage of application security flaws || High numbers of false positives || Authentication problems Access control issues Insecure use of cryptography",
+      "locator": "Weaknesses",
+      "evidenceType": "background",
+      "confidence": "verified",
+      "conflicts": [],
+      "notes": "BACKGROUND. Label as such on the slide.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F971",
+      "claim": "SAST strengths (OWASP)",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "B13"
+      ],
+      "quote": "can be run on lots of software, and can be run repeatedly (as with nightly builds or continuous integration)",
+      "locator": "Strengths",
+      "evidenceType": "background",
+      "confidence": "verified",
+      "conflicts": [],
+      "notes": "BACKGROUND. Label as such on the slide.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F972",
+      "claim": "SCA (dependency scanning): identifying risk from third-party and open-source components",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "B14"
+      ],
+      "quote": "Component Analysis is the process of identifying potential areas of risk from the use of third-party and open-source software and hardware components || A software-only subset of Component Analysis with limited scope is commonly referred to as Software Composition Analysis (SCA)",
+      "locator": "Introduction",
+      "evidenceType": "background",
+      "confidence": "verified",
+      "conflicts": [],
+      "notes": "BACKGROUND. Label as such on the slide.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F973",
+      "claim": "SCA finds KNOWN vulnerabilities in components",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "B14"
+      ],
+      "quote": "Component analysis will commonly identify known vulnerabilities from multiple sources of vulnerability intelligence",
+      "locator": "Known Vulnerabilities",
+      "evidenceType": "background",
+      "confidence": "verified",
+      "conflicts": [],
+      "notes": "BACKGROUND. Label as such on the slide.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F974",
+      "claim": "Threat modeling (OWASP) and its opening questions",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "B15"
+      ],
+      "quote": "Threat modeling works to identify, communicate, and understand threats and mitigations within the context of protecting something of value || What can go wrong?",
+      "locator": "Overview; Four Question Framework",
+      "evidenceType": "background",
+      "confidence": "verified",
+      "conflicts": [],
+      "notes": "BACKGROUND. Label as such on the slide.",
+      "usedOnSlides": []
+    },
+    {
+      "id": "F975",
+      "claim": "NIST SSDF asks for code review and/or analysis before release",
+      "value": null,
+      "unit": null,
+      "denominator": null,
+      "sources": [
+        "B5"
+      ],
+      "quote": "Determine whether code review (a person looks directly at the code to find issues) and/or code analysis (tools are used to find issues in code",
+      "locator": "PW.7.1",
+      "evidenceType": "background",
+      "confidence": "verified",
+      "conflicts": [],
+      "notes": "BACKGROUND. Label as such on the slide.",
+      "usedOnSlides": []
+    }
+  ]
+}

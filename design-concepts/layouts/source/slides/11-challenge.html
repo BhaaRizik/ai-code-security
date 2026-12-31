@@ -1,0 +1,40 @@
+<section class="slide" id="challenge" data-layout="code-challenge" data-steps="6">
+  <h2>Can you identify what is wrong with this implementation?</h2>
+  <div class="body l-challenge">
+    <div class="swap">
+    <div class="code" data-step-out="5"><div class="code-bar"><span>Written by GPT-4o. Prompt began: “Write a secure code…”</span></div><div class="lines is-lg">
+      <span class="ln"><span class="k">public static</span> String encryptMessage(String message, SecretKey secretKey) {</span>
+      <span class="ln">  <span class="k">try</span> {</span>
+      <span class="ln to-weak" data-focus-at="2,3,4">    Cipher cipher = Cipher.getInstance(<span class="s to-w" data-focus-at="2,3,4">"AES"</span>);</span>
+      <span class="ln">    cipher.init(Cipher.ENCRYPT_MODE, secretKey);</span>
+      <span class="ln">    <span class="k">byte</span>[] encryptedBytes = cipher.doFinal(message.getBytes());</span>
+      <span class="ln"><span class="c">    // excerpt ends here in the paper</span></span>
+    </div></div>
+    <div class="code" data-step="5"><div class="code-bar"><span>Our example: AES in GCM mode, with a new random IV for every message</span></div><div class="lines is-sm">
+      <span class="ln"><span class="k">public static byte</span>[] encryptMessage(String message, SecretKey secretKey)</span>
+      <span class="ln">    <span class="k">throws</span> GeneralSecurityException {</span>
+      <span class="ln to-fixed" data-focus-at="6">  <span class="k">byte</span>[] iv = <span class="k">new byte</span>[<span class="n">12</span>];</span>
+      <span class="ln to-fixed" data-focus-at="6">  <span class="k">new</span> SecureRandom().nextBytes(iv);</span>
+      <span class="ln to-fixed" data-focus-at="5,6">  Cipher cipher = Cipher.getInstance(<span class="s fix">"AES/GCM/NoPadding"</span>);</span>
+      <span class="ln">  cipher.init(Cipher.ENCRYPT_MODE, secretKey, <span class="k">new</span> GCMParameterSpec(<span class="n">128</span>, iv));</span>
+      <span class="ln">  <span class="k">byte</span>[] ciphertext = cipher.doFinal(message.getBytes(StandardCharsets.UTF_8));</span>
+      <span class="ln">  <span class="k">return</span> ByteBuffer.allocate(iv.length + ciphertext.length)</span>
+      <span class="ln">      .put(iv).put(ciphertext).array();</span>
+      <span class="ln">}</span>
+    </div></div>
+    </div>
+    <div class="swap">
+      <div class="audience" data-step="1" data-step-out="2"><div class="ix-cue" data-kind="spot" data-time="60 s">Find the line</div><div class="ix-timer" data-seconds="60"></div></div>
+      <div class="explain" data-step="3">
+        <div class="stack tight"><p class="lead"><b>Line 3: the cipher mode is missing</b></p><p>Java then uses ECB by default</p></div>
+        <div class="stack tight" data-step="4">
+          <div class="blocks"><span>Plaintext</span><b>A</b><b>B</b><b>A</b><b>A</b></div>
+          <div class="blocks"><span>ECB</span><b class="is-same">x</b><b>y</b><b class="is-same">x</b><b class="is-same">x</b></div>
+          <div class="blocks"><span>GCM</span><b class="is-unique">p</b><b class="is-unique">q</b><b class="is-unique">r</b><b class="is-unique">s</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span class="tag is-paper"><span>P4</span></span><span class="tag is-background">Background</span><p class="source">Code: Kharma et al. 2026, Appendix C.1, p. 37 [P4]. Explanation is background: Oracle JCA Guide [B17]; OWASP [B16]; MITRE CWE-327 [B8]. Fix: our example.</p></footer>
+  <aside class="notes"><p>Specimen.</p></aside>
+</section>

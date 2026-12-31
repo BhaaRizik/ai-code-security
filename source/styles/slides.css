@@ -1,0 +1,64 @@
+/* Slide-specific sizes and positions. Identity and compositions: theme.css; drawings: viz.css. Selectors start with .slide because this file loads before theme.css. */
+/* 3, 4, 7, 9: drawing labels sized for a hall */
+.slide #viz-building text:not(.vz-h) { font-size: 30px; }
+.slide #viz-inputs text:not(.vz-m):not(.vz-s) { font-size: 30px; } .slide #viz-inputs text.vz-m { font-size: 28px; }
+.slide #viz-lines text, .slide #viz-training text { font-size: 25px; } .slide #viz-view text { font-size: 28px; }
+.slide #viz-measured text:not(.vz-num) { font-size: 29px; } .slide #viz-measured text.vz-b { font-size: 28px; letter-spacing: -.02em; }
+/* 4 the two questions */
+.slide .two-questions { display: grid; grid-template-rows: auto 1fr auto; } .slide .two-questions > .code { margin-bottom: 40px; }
+.slide .two-questions .code-bar { font-size: 26px; }
+.slide .big-q { align-self: end; padding: 26px 0 30px; border-top: 4px solid var(--c-ink); font-size: 46px; line-height: 1.15; font-weight: 750; letter-spacing: -.03em; }
+/* 5 result under each version */
+.slide .followed { display: grid; gap: 14px; align-content: start; }
+/* 7 */
+.slide .l-evidence .of { font-size: 30px; letter-spacing: -.01em; }
+/* 10 */
+.slide .app-label { font-size: 24px; line-height: 1.25; } .slide .app-label b { display: block; }
+.slide .viz-sql .station { grid-template-rows: 148px 34px auto; } .slide .viz-sql .station::before { top: 158px; } .slide .viz-sql .station::after { top: 151px; }
+.slide .viz-sql .station > .load { padding-bottom: 16px; } .slide .viz-sql .field { min-height: 0; padding: 4px 8px; }
+.slide .ln-note { position: absolute; inset-block: 0; inset-inline-end: 16px; display: flex; align-items: center; font: 700 26px/1 var(--pa-font-body); letter-spacing: -.01em; }
+.slide .ln-note.is-weak { color: var(--c-weak); } .slide .ln-note.is-checked { color: var(--c-checked); }
+.slide .viz-sql .compare-name { display: flex; align-items: center; gap: 22px; font-weight: 600; } .slide .viz-sql .compare-name > b { margin-inline-start: auto; font-size: 36px; }
+.slide .viz-sql .left { gap: 28px; } .slide .viz-sql #sql-compare { height: 0; align-content: start; gap: 44px; } .slide .viz-sql { --sql-fs: 28px; } .slide .viz-sql .sql-fit { font-size: var(--sql-fs); } .slide .viz-sql .lines { font-size: 28px; }
+/* 11 */
+.slide .src-line { display: block; } .slide .source.is-short { flex: 0 1 auto; }
+.slide .is-sample .lines { font-size: 36px; line-height: 1.85; } .slide .is-sample .ln.to-weak.pa-focus::before { top: .66em; }
+.slide .is-sample .ln::before { line-height: 2.15; }
+.slide .before-after { display: grid; gap: 16px; } .slide .is-original .lines { counter-reset: ln 2; padding-block: 4px 6px; } .slide .before-after .code-bar { min-height: 48px; }
+.slide .is-ours .ln:not(.pa-focus)::before { content: none; } .slide .is-ours .lines { line-height: 1.42; }
+.slide .l-challenge > .swap { align-items: start; } .slide .l-challenge .explain { grid-template-columns: minmax(0, 1fr) 790px; } .slide .viz-blocks .blocks > b:not(.blk-mode) { width: 70px; height: 66px; }
+/* 12 */
+.slide .viz-lanes { grid-template-columns: minmax(0, 1fr) 440px minmax(0, 1fr); } .slide .viz-lanes > .vz { width: 440px; height: auto; }
+.slide .viz-lanes h3 { display: grid; align-items: end; min-height: 2.4em; font-size: 40px; text-wrap: balance; }
+.slide .viz-lanes .lane > ul { grid-template-rows: repeat(3, minmax(0, 1fr)); align-content: stretch; gap: 0; }
+.slide .viz-lanes .paper { grid-template-columns: 118px minmax(0, 1fr); align-content: start; gap: 12px 0; padding: 30px 0 0; font-size: 36px; line-height: 1.25; font-weight: 600; letter-spacing: -.015em; }
+.slide .viz-lanes .paper > b { font-size: 68px; } .slide .viz-lanes .paper .tag { grid-column: 2; font-size: 24px; letter-spacing: 0; }
+/* 14 */
+.slide .setting { position: absolute !important; inset-inline-start: var(--pa-safe-x); top: 130px; font-size: 28px; line-height: 1.3; color: var(--c-ink-muted); }
+.slide.l-field .num { width: max-content; padding-bottom: 14px; font-size: 120px; } .slide.l-field .body { gap: 18px 72px; } .slide .authors { display: grid; gap: 4px; }
+.slide.l-field .authors .lead { font-size: 32px; } .slide.l-field .swap { align-items: end; }
+/* 15 */
+.slide .viz-circles .circle-row { grid-template-columns: 340px minmax(0, 1fr) 230px; } .slide .viz-circles .circles { gap: 10px; } .slide .viz-circles .circles i { width: 42px; height: 42px; }
+.slide #circ-row-3 .circles { max-width: 940px; }
+/* 18 */
+.slide .viz-path { grid-template-rows: auto auto; align-content: center; }
+.slide .viz-path text.vz-h { font-size: 44px; }
+.slide .viz-path .path > li { padding: 52px 2px 0 0; } .slide .viz-path .path > li > b { font-size: 32px; min-height: 2.5em; letter-spacing: -.03em; } .slide .viz-path .path > li > span { font-size: 28px; }
+/* 19 findings beside the questions they belong to */
+.slide .checklist > li { align-content: start; padding: 22px 0 0; } .slide .found { grid-column: 2; display: flex; align-items: center; gap: 16px; padding-top: 12px; } .slide .found code { font-size: 25px; font-weight: 600; } .slide .found .marker { flex: none; font-size: 24px; line-height: 1; }
+/* 17 */
+.slide .measures { font-size: 30px; } .slide .measures :is(td, th) { padding-block: 19px 20px; } .slide .helps::before, .slide .limits::before { top: .32em; }
+/* 20 */
+.slide .l-conclusion .supported li, .slide .l-conclusion .open li { box-sizing: border-box; min-height: 190px; padding: 38px 0 44px; font-size: 42px; } .slide .l-conclusion h3 { font-size: 38px; }
+.slide .l-conclusion .is-return .badges { grid-template-columns: auto; } .slide .is-return > svg { padding-block: 0; }
+.slide .is-return .swap > .badge { place-self: start; }
+/* 21 */
+.slide .final-q { font-size: 44px; }
+/* 22, 23 */
+#references .refs-main { gap: 30px; } #references .refs-main > li { grid-template-columns: 92px minmax(0, 1fr); font-size: 32px; line-height: 1.32; } #references .refs-main b { font-size: 36px; }
+#references-more .refs-minor { padding: 0; margin: 0; border: 0; font-size: 24px; line-height: 1.32; grid-template-columns: 5fr 8fr; } #references-more h3 { font-size: 26px; margin-bottom: 16px; }
+#references-more .refs-minor li { padding-bottom: 13px; grid-template-columns: 58px minmax(0, 1fr); }
+/* presenter window: the cue line and what the next click shows */
+.pax-presenter .pv-cues em { display: block; font-style: normal; font-weight: 500; opacity: .75; }
+/* 1 optional name line, see presenter-guide.md */
+.slide .speaker { margin-top: 22px; font-size: 32px; font-weight: 600; color: var(--c-ink); }

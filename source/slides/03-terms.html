@@ -1,0 +1,45 @@
+<section class="slide" id="terms" data-layout="annotated-diagram" data-transition="push" data-transition-dur="0.6" data-minutes="3">
+  <h2>Software security means protecting a system when someone tries to misuse it</h2>
+  <div class="body">
+<!-- 03-building: Slide 3, whole .body, 1744x736. Builds 1-5. Generated: change source/tools/gen-viz.mjs, then paste. -->
+<svg id="viz-building" class="vz" width="1744" height="736" viewBox="0 0 1744 736" role="img" aria-label="A building holds a data box. A figure outside, the threat, sends an attack toward a window that does not lock, the vulnerability. Secure coding closes the window.">
+<g class="bld-house" data-step="1" data-anim="fade" id="bld-house"><path d="M690 190L985 40L1280 190Z" class="vz-box"/><rect x="720" y="190" width="530" height="410" class="vz-box"/><path d="M640 600H1330" class="vz-line"/><rect x="1130" y="460" width="84" height="140" class="vz-paper"/><circle cx="1198" cy="532" r="5" class="vz-inkf"/><g id="bld-data" class="is-program"><path d="M910 306v100c0 20 40 34 90 34s90-14 90-34v-100" class="vz-soft vz-stroke"/><path d="M910 306c0-20 40-34 90-34s90 14 90 34s-40 34-90 34s-90-14-90-34z" class="vz-soft vz-stroke"/><text x="1000" y="396" class="vz-h vz-mid">Data</text></g>
+<path d="M1096 356H1360M1360 196V516" class="vz-thin"/><text x="1412" y="130">What we protect: CIA</text><path d="M1360 196h34" class="vz-thin"/><text x="1412" y="208" class="vz-h">Confidentiality</text><text x="1412" y="249">only the right people</text><text x="1412" y="286">can read it</text><path d="M1360 356h34" class="vz-thin"/><text x="1412" y="368" class="vz-h">Integrity</text><text x="1412" y="409">nobody changes it</text><text x="1412" y="446">without permission</text><path d="M1360 516h34" class="vz-thin"/><text x="1412" y="528" class="vz-h">Availability</text><text x="1412" y="569">it is there when</text><text x="1412" y="606">we need it</text></g>
+<g class="is-weak" data-step="2" data-anim="fade" id="bld-window-open" data-step-out="5"><rect x="750" y="276" width="110" height="136" class="vz-inkf"/><path d="M750 276L696 246V382L750 412Z" class="vz-soft vz-stroke"/><circle cx="708" cy="318" r="5" class="vz-fill"/></g>
+<g class="is-weak" data-step="2" data-anim="fade" id="bld-vulnerability"><path d="M676 482H728V398" class="vz-thin vz-k"/><path d="M424 468.2l16.8 28.5h-33.6z" class="vz-fill"/><path d="M424 479.6v7.2" class="vz-cut"/><circle cx="424" cy="491.6" r="1.65" class="vz-cutf"/><text x="452" y="494" class="vz-h vz-kt">Vulnerability</text><text x="410" y="536">a weakness that</text><text x="410" y="573">can be exploited</text></g>
+<g class="" data-step="3" data-anim="fade-right" id="bld-threat"><circle cx="68" cy="280" r="36" class="vz-inkf"/><path d="M2 440v-44c0-42 28-66 66-66s66 24 66 66v44z" class="vz-inkf"/><text x="0" y="494" class="vz-h">Threat</text><text x="0" y="536">someone or something</text><text x="0" y="573">that could cause harm</text></g>
+<g class="" data-step="4" data-anim="viz-flow" id="bld-attack"><path d="M170 344H664" class="trace-case vz-draw"/><path d="M170 344H664" class="trace vz-draw"/><path d="M686 344l-26-18v36z" class="vz-casef"/><text x="222" y="268" class="vz-h">Attack</text><text x="222" y="306">a malicious attempt to do harm</text></g>
+<g class="is-checked" data-step="5" data-anim="hold" id="bld-window-closed"><rect x="750" y="276" width="110" height="136" class="vz-soft vz-stroke"/><rect x="758" y="284" width="94" height="120" class="vz-hollow vz-k"/><path d="M805 284V404M758 344H852" class="vz-line vz-k"/></g>
+<g class="is-checked" data-step="5" data-anim="fade-up" id="bld-secure" data-delay=".35"><rect x="410" y="672" width="40" height="40" class="vz-fill"/><path d="M418 692.8l8.8 8.8l15.2 -18.4" class="vz-cut"/><text x="468" y="703" class="vz-h vz-kt">Secure coding</text><text x="728" y="703">practices that reduce vulnerabilities, such as validating every input</text></g>
+</svg>
+  </div>
+  <footer class="foot"><span class="tag is-background">Background</span><p class="source">NIST CSRC Glossary [B1–B4]; NIST SP 800-218, PW.5 [B5]; OWASP Developer Guide [B18]. Definitions shortened.</p></footer>
+  <aside class="notes">
+    <ol class="cues">
+      <li data-build="0">Introduce. <em>Next click: The building with the data box and the three protected properties.</em></li>
+      <li data-build="1">What we protect. <em>Next click: The unlocked window, labelled “Vulnerability”.</em></li>
+      <li data-build="2">Weakness. <em>Next click: The figure outside, labelled “Threat”.</em></li>
+      <li data-build="3">Who could use it. <em>Next click: The arrow to the window, labelled “Attack”.</em></li>
+      <li data-build="4">The attempt. <em>Next click: The window closes; the “Secure coding” line appears.</em></li>
+      <li data-build="5">Closing the window. <em>Next click: next slide, “Functional tests check expected use; security also depends on unexpected use”.</em></li>
+    </ol>
+    <h4>Say</h4>
+    <p><b>[B0]</b> Let us start with four words that people often mix up. I will use a building as a comparison.</p>
+    <p><b>[B1]</b> Inside this building is something valuable. In software, this is usually data. We want three things for it. Confidentiality: only the right people can read it. Integrity: nobody can change it without permission. Availability: it is there when we need it. In security you will hear these three together, as C, I, A.</p>
+    <p><b>[B2]</b> Now look at the window. It does not lock. Nothing bad has happened yet, but the weakness exists. In software we call this a vulnerability: a weakness that someone can exploit. For example, a form that accepts any input without checking it.</p>
+    <p><b>[B3]</b> Outside there is somebody who might want to get in. That is a threat: the possibility of harm. A threat can also be an event, not only a person. The threat exists even if our windows are perfect.</p>
+    <p><b>[B4]</b> And when that person actually tries the window, we have an attack. So: the vulnerability is the weakness, the threat is the possible harm, and the attack is the attempt.</p>
+    <p><b>[B5]</b> We cannot remove every person who might want to attack us. But we write the code, so we can close the window. Secure coding means following practices that reduce the number of vulnerabilities. One simple example is to validate every input before we use it.</p>
+    <p>One more important point. A person who works in this building every day may never notice the window. The doors open, the lights work. The building functions. In the same way, software can work well for years with a vulnerability inside.</p>
+    <h4>Key points</h4>
+    <p>Weakness, possible harm, attempt; three properties to protect; developers control the vulnerabilities.</p>
+    <h4>Context</h4>
+    <p>NIST’s idea of software assurance has two parts: software is free from vulnerabilities, and it functions as intended. Both parts matter. That is a good reply if someone asks why testing is not the whole story.</p>
+    <h4>Ask</h4>
+    <p>optional: “Is a weak password a vulnerability, a threat or an attack?” Expected: a vulnerability. Guessing that password is the attack.</p>
+    <h4>Transition</h4>
+    <p>“So a system can work and still have an open window. Let us see that in code.”</p>
+    <h4>Time</h4>
+    <p>3.0 min. Clock 4:30 to 7:30.</p>
+  </aside>
+</section>

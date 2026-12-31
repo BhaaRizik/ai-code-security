@@ -1,0 +1,6 @@
+* text=auto eol=lf
+# Built files: never merge by hand, rebuild from source/
+/presentation.html binary
+*.pdf binary
+*.png binary
+*.woff2 binary

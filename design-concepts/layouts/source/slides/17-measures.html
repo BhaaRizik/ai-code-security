@@ -1,0 +1,14 @@
+<section class="slide" id="measures" data-layout="table">
+  <h2>Each security measure helps with something and misses something</h2>
+  <div class="body"><table class="measures"><thead><tr><th>Stage</th><th>Measure</th><th>Helps with</th><th>Limit</th></tr></thead><tbody>
+      <tr data-step="1"><th class="stage" rowspan="3">Before</th><td>Threat modeling</td><td><span class="helps">Asks what can go wrong</span></td><td><span class="limits">Needs time and system knowledge</span></td></tr>
+      <tr data-step="1"><td>Coding standards</td><td><span class="helps">Shared secure patterns</span></td><td><span class="limits">Must be applied and checked</span></td></tr>
+      <tr data-step="1"><td>Secure prompting</td><td><span class="helps">States the requirement</span></td><td><span class="limits">No significant effect found [P4]</span></td></tr></tbody><tbody>
+      <tr data-step="2"><th class="stage" rowspan="4">On the code</th><td>Human review</td><td><span class="helps">Understands context</span></td><td><span class="limits">Mistakes may be hard to spot [P1]</span></td></tr>
+      <tr data-step="2"><td>Static analysis (SAST)</td><td><span class="helps">Runs on every change</span></td><td><span class="limits">Misses flaws, false alarms</span></td></tr>
+      <tr data-step="3"><td>Dependency scan (SCA)</td><td><span class="helps">Finds known flaws in libraries</span></td><td><span class="limits">Does not check your own code</span></td></tr>
+      <tr data-step="3"><td>Security tests</td><td><span class="helps">Tries hostile input</span></td><td><span class="limits">Covers only the chosen cases</span></td></tr></tbody><tbody>
+      <tr data-step="4"><th class="stage" rowspan="1">Always</th><td>Developer responsibility</td><td><span class="helps">Someone owns the decision</span></td><td><span class="limits">Training effect not studied [P1]</span></td></tr></tbody></table></div>
+  <footer class="foot"><span class="tag is-proposed">Recommended practice. None of the five papers measured the full combination.</span><p class="source">P1 §5.4, §7; P3 §5, §7; P4 §6.3, §6.5, §7. Background: NIST SP 800-218 [B5]; OWASP [B13, B14, B15]. Security-test and coding-standard limits: our summary.</p></footer>
+  <aside class="notes"><p>Specimen.</p></aside>
+</section>

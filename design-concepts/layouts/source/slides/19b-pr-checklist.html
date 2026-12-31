@@ -1,0 +1,46 @@
+<section class="slide" id="pr" data-layout="pull-request-checklist">
+  <h2>You are reviewing this pull request. What would you check before approving it?</h2>
+  <div class="body l-pr">
+      <div class="pr-head"><b>#214 Add attendee search and email reminders</b><span>Campus Events app</span><span class="badge is-weak" data-step="5"><span>Request changes</span></span><span class="badge is-tests">38 tests pass</span></div>
+    <div class="swap">
+    <div class="pr" data-step-out="5">
+      <div class="stack">
+        <div class="code"><div class="code-bar">AttendeeController.java</div><div class="lines">
+          <span class="ln">@GetMapping(<span class="s">"/events/{id}/attendees"</span>)<b class="marker" data-step="3"><span>3</span></b></span>
+          <span class="ln"><span class="k">public</span> List&lt;Attendee&gt; search(@PathVariable <span class="k">long</span> id,</span>
+          <span class="ln">                             @RequestParam String <span class="v waits" data-focus-at="2,3,4">name</span>) {</span>
+          <span class="ln to-weak" data-focus-at="2,3,4">  String sql = <span class="s">"SELECT * FROM attendees WHERE event_id = "</span> + id<b class="marker" data-step="2"><span>1</span></b></span>
+          <span class="ln to-weak" data-focus-at="2,3,4">      + <span class="s">" AND name = '"</span> + <span class="v waits" data-focus-at="2,3,4">name</span> + <span class="s">"'"</span>;</span>
+          <span class="ln">  <span class="k">return</span> jdbc.query(sql, attendeeMapper);</span>
+          <span class="ln">}</span></div></div>
+        <div class="code"><div class="code-bar">ReminderMailer.java</div><div class="lines">
+          <span class="ln to-weak" data-focus-at="2,3,4"><span class="k">private static final</span> String SMTP_PASSWORD = <span class="s">"example-only-123"</span>;<b class="marker" data-step="2"><span>2</span></b></span></div></div>
+        <div class="code"><div class="code-bar">AttendeeControllerTest.java (only search case)</div><div class="lines">
+          <span class="ln">mvc.perform(get(<span class="s">"/events/7/attendees"</span>).param(<span class="s">"name"</span>, <span class="s">"Ana"</span>))<b class="marker" data-step="4"><span>5</span></b></span>
+          <span class="ln">   .andExpect(status().isOk());</span></div></div>
+      </div>
+      <div class="stack">
+        <p>“Generated with an AI assistant. All 38 tests pass.”</p>
+        <ul class="files"><li><span>AttendeeController.java</span><span>+34</span></li><li><span>ReminderMailer.java</span><span>+27</span></li><li><span>pom.xml</span><span>+5</span></li><li><span>AttendeeControllerTest.java</span><span>+41</span></li></ul>
+        <div class="code"><div class="code-bar">pom.xml: new dependency</div><div class="lines">
+          <span class="ln">&lt;dependency&gt;<b class="marker" data-step="4"><span>4</span></b></span>
+          <span class="ln">  &lt;groupId&gt;com.example&lt;/groupId&gt;</span>
+          <span class="ln">  &lt;artifactId&gt;quick-mailer&lt;/artifactId&gt;</span>
+          <span class="ln">  &lt;version&gt;1.2.0&lt;/version&gt;</span>
+          <span class="ln">&lt;/dependency&gt;</span></div></div>
+        <div class="audience" data-step="1" data-step-out="2"><div class="ix-cue" data-kind="spot" data-time="75 s">Find as many problems as you can</div><div class="ix-timer" data-seconds="75"></div></div>
+      </div>
+    </div>
+    <ol class="checklist" data-step="5">
+      <li><b>Purpose</b><span>can I explain every line?</span></li>
+      <li><b>Input</b><span>is it validated and kept separate from commands?</span></li>
+      <li><b>Access</b><span>who may call this?</span></li>
+      <li><b>Secrets and encryption</b><span>nothing hard-coded, modes explicit?</span></li>
+      <li><b>Dependencies</b><span>known, needed, scanned?</span></li>
+      <li><b>Evidence</b><span>scan results and tests with hostile input?</span></li>
+    </ol>
+    </div>
+  </div>
+  <footer class="foot"><span class="tag is-ours">Our example</span><p class="source">Fictional project and library. Background: MITRE CWE-89, CWE-798 [B6, B7]; NIST SP 800-218 [B5]; OWASP Component Analysis [B14]</p></footer>
+  <aside class="notes"><p>Specimen.</p></aside>
+</section>

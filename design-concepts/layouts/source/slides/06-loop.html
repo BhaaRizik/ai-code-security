@@ -1,0 +1,19 @@
+<section class="slide" id="tokens" data-layout="loop">
+  <h2>A language model writes code by choosing one likely token after another</h2>
+  <div class="body l-loop">
+    <ol class="loop">
+      <li><h3>Prompt</h3><p>“Query the customer table”</p></li>
+      <li><h3>Tokens</h3><div class="tokens" data-step="1"><span class="token">Query</span><span class="token">the</span><span class="token">customer</span><span class="token">table</span></div></li>
+      <li><h3>Likely next tokens</h3><div class="candidates" data-step="2">
+        <span class="token to-chosen" data-focus-at="3,4,5"><span>createStatement</span></span><i class="bar w-3"></i>
+        <span class="token">prepareStatement</span><i class="bar w-2"></i>
+        <span class="token">close</span><i class="bar w-1"></i></div></li>
+      <li><h3>Choose one</h3><p data-step="3"><span class="token is-chosen"><span>createStatement</span></span></p></li>
+      <li class="way-back" aria-label="Repeat"><span>Repeat</span></li>
+    </ol>
+    <div class="grow-line">connection.<span data-step="3">createStatement</span><span data-step="4">()</span><i class="caret"></i></div>
+    <div class="under"><p class="takeaway" data-step="5">This basic loop has no separate security check. Some tools add filters around it.</p></div>
+  </div>
+  <footer class="foot"><span class="tag is-paper"><span>P1, P4</span></span><span class="tag is-ours">Our illustration</span><p class="source">Negri-Ribalta et al. 2024, §2.1 [P1]; Kharma et al. 2026, §3.1 [P4]. Candidate tokens are our illustration. Bar lengths are illustrative.</p></footer>
+  <aside class="notes"><p>Specimen.</p></aside>
+</section>

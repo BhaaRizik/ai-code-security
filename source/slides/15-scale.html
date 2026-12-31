@@ -1,0 +1,40 @@
+<section class="slide" id="scale" data-layout="circle-rows" data-minutes="1.5">
+  <h2>Chat models did well on short samples, less well on advanced bugs</h2>
+  <div class="body">
+<!-- 15-circles: Slide 15, whole .body. Builds 1-3. One circle is one rating; filled means complete detection. Counts checked against p5-ratings.csv. Generated: change source/tools/gen-viz.mjs, then paste. -->
+<div class="l-circles viz-circles">
+<p class="circle-key"><span class="circles"><i class="on"></i></span> Rated “complete detection” <span class="circles"><i></i></span> Anything less</p>
+<div class="circle-row" id="circ-row-1"><p class="lead" data-step="1" data-anim="fade">Beginner C++ bugs</p><div class="circles" role="img" aria-label="21 of 21 ratings complete" data-step="1" data-anim="stagger" data-stagger-anim="fade" data-stagger=".025"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><div class="num" data-step="1" data-anim="fade" data-delay=".5">21<small> of 21</small></div></div>
+<div class="circle-row" id="circ-row-2"><p class="lead" data-step="2" data-anim="fade">Security samples in C++</p><div class="circles" role="img" aria-label="11 of 18 ratings complete" data-step="2" data-anim="stagger" data-stagger-anim="fade" data-stagger=".025"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="num" data-step="2" data-anim="fade" data-delay=".5">11<small> of 18</small></div></div>
+<div class="circle-row" id="circ-row-3"><p class="lead" data-step="3" data-anim="fade">Advanced bugs, mostly from real projects</p><div class="circles" role="img" aria-label="7 of 36 ratings complete" data-step="3" data-anim="stagger" data-stagger-anim="fade" data-stagger=".025"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="num" data-step="3" data-anim="fade" data-delay=".5">7<small> of 36</small></div></div>
+<p class="limit" data-step="4">Small sample. Models received hints. False alarms were not measured.</p>
+</div>
+  </div>
+  <footer class="foot"><span class="tag is-paper"><span>P5</span></span><span class="tag is-ours">Our calculation</span><p class="source">Mhatre et al. 2026, Tables II, III, IV and VI [P5]; ratings counted by us. Three chat models.</p></footer>
+  <aside class="notes">
+    <ol class="cues">
+      <li data-build="0">What a circle means. <em>Next click: Beginner row.</em></li>
+      <li data-build="1">Beginner. <em>Next click: Security row.</em></li>
+      <li data-build="2">Security. <em>Next click: Advanced-bugs row.</em></li>
+      <li data-build="3">Advanced bugs. <em>Next click: The limits line.</em></li>
+      <li data-build="4">Limits. <em>Next click: next slide, “If AI-generated code passes functional tests, should we consider it secure?”.</em></li>
+    </ol>
+    <h4>Say</h4>
+    <p><b>[B0]</b> In paper five, researchers gave three chat models short code with known bugs and rated the answers. Each circle is one rating. Full means complete detection.</p>
+    <p><b>[B1]</b> For simple beginner mistakes, every rating was full: twenty-one of twenty-one.</p>
+    <p><b>[B2]</b> For short security examples, eleven of eighteen were full, the others one step below.</p>
+    <p><b>[B3]</b> For advanced bugs, most of them from real projects such as OpenSSL and NumPy, only seven of thirty-six ratings were full.</p>
+    <p><b>[B4]</b> When the models did not find the problem, they received hints. The sample is small, and it had no correct code, so we do not know how often they would raise a false alarm.</p>
+    <p>Papers two and five asked different things. One tested an automatic review inside pull requests, with no question asked. The other asked chat models a direct question about short code. Tools, prompts and samples all differ, so we cannot say which difference matters. A careful use, in our view: AI can help as a first reviewer on a small, clear question. The final decision should not depend on it.</p>
+    <h4>Key points</h4>
+    <p>Counts, not percentages; the two reviewer papers differ in tools, prompts and samples; first pass, not the final gate.</p>
+    <h4>Context</h4>
+    <p>most of the twelve advanced bugs were not security bugs, and one of the twelve was a spiral-matrix exercise that does not come from a real project; without it the count is 7 of 33. The models were ChatGPT-4, Claude 3.7 Sonnet and Llama 4 Maverick. The paper’s text and its tables disagree in places; the slide uses the tables. The code in this study was not written by AI. The security samples come from public teaching material, so the models may have seen them before (our note).</p>
+    <h4>Ask</h4>
+    <p>none.</p>
+    <h4>Transition</h4>
+    <p>“So we cannot rely on the prompt, and we cannot rely only on an AI reviewer. What about our tests?”</p>
+    <h4>Time</h4>
+    <p>1.5 min. Clock 35:30 to 37:00.</p>
+  </aside>
+</section>

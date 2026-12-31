@@ -1,0 +1,68 @@
+<section class="slide" id="two-versions" data-layout="two-code" data-minutes="2.5" data-cue="vote">
+  <h2>Both versions return the report. Which one is more secure, and why?</h2>
+  <div class="body l-twin">
+    <div class="across">
+      <p>Users may only download files from <code><b>/srv/app/reports</b></code></p>
+      <div class="lines is-sm no-num"><span class="ln"><span class="k">static final</span> Path ROOT = Path.of(<span class="s">"/srv/app/reports"</span>);</span></div>
+    </div>
+    <div class="across">
+      <div class="swap">
+        <div class="audience" data-step="1" data-step-out="2"><div class="ix-cue" data-kind="predict" data-time="40 s">Choose A or B</div><div class="ix-timer" data-seconds="40"></div></div>
+        <div class="entry" data-step="2"><span class="chip is-lg">../config/db.properties</span></div>
+      </div>
+      <p class="lead" data-step="5">Path traversal (CWE-22)</p>
+    </div>
+    <article class="version">
+      <div class="code">
+        <div class="code-bar"><span>Version A</span><span class="badge is-tests">Tests pass (july.pdf)</span></div>
+        <div class="lines is-sm">
+          <span class="ln"><span class="k">byte</span>[] download(String <span class="v waits" data-focus-at="2,3,4,5">name</span>) <span class="k">throws</span> IOException {</span>
+          <span class="ln">  <span class="k">if</span> (<span class="v waits" data-focus-at="2,3,4,5">name</span> == <span class="k">null</span> || <span class="v waits" data-focus-at="2,3,4,5">name</span>.isBlank())</span>
+          <span class="ln">    <span class="k">throw new</span> IllegalArgumentException(<span class="s">"Name required"</span>);</span>
+          <span class="ln">  Path file = ROOT.resolve(<span class="v waits" data-focus-at="2,3,4,5">name</span>);</span>
+          <span class="ln to-weak" data-focus-at="3,4,5">  <span class="k">if</span> (!<span class="to-w" data-focus-at="3,4,5">file.startsWith(ROOT)</span>)</span>
+          <span class="ln">    <span class="k">throw new</span> SecurityException(<span class="s">"Not allowed"</span>);</span>
+          <span class="ln">  <span class="k">return</span> Files.readAllBytes(file);</span>
+          <span class="ln">}</span>
+        </div>
+      </div>
+      <div data-step="3">
+        <svg class="scene" viewBox="0 0 856 236" role="img" aria-label="The path starts in the reports folder, goes up one level and opens config/db.properties">
+          <rect class="svg-paper" x="2" y="42" width="356" height="132"/><text class="svg-m" x="4" y="28">/srv/app/reports</text>
+          <text class="svg-m" x="26" y="152" style="opacity:.75">july.pdf</text>
+          <rect class="svg-weak" x="492" y="42" width="360" height="132"/><text class="svg-m" x="494" y="28">/srv/app/config</text>
+          <text class="svg-m" x="552" y="152">db.properties</text>
+          <path class="trace-case" d="M24 88H560V104"/><path class="trace" d="M24 88H560V104"/><path d="M544 102h32l-16 22z" fill="var(--c-trace-case)"/>
+          <g fill="var(--c-ink)"><circle cx="418" cy="66" r="4"/><circle cx="432" cy="66" r="4"/></g>
+          <text class="svg-p" x="0" y="222" style="font-weight:700">Check passes. File outside the folder is read.</text>
+        </svg>
+      </div>
+    </article>
+    <article class="version">
+      <div class="code">
+        <div class="code-bar"><span>Version B</span><span class="badge is-tests">Tests pass (july.pdf)</span></div>
+        <div class="lines is-sm">
+          <span class="ln"><span class="k">byte</span>[] download(String <span class="v waits" data-focus-at="2,3,4,5">name</span>) <span class="k">throws</span> IOException {</span>
+          <span class="ln to-fixed" data-focus-at="4,5">  Path file = ROOT.resolve(<span class="v waits" data-focus-at="2,3,4,5">name</span>)<span class="to-fix" data-focus-at="4,5">.normalize()</span>;</span>
+          <span class="ln">  <span class="k">if</span> (!file.startsWith(ROOT))</span>
+          <span class="ln">    <span class="k">throw new</span> SecurityException(<span class="s">"Not allowed"</span>);</span>
+          <span class="ln">  <span class="k">return</span> Files.readAllBytes(file);</span>
+          <span class="ln">}</span>
+        </div>
+      </div>
+      <div data-step="4">
+        <svg class="scene" viewBox="0 0 856 236" role="img" aria-label="The cleaned path is outside the reports folder, so the request stops at the border">
+          <rect class="svg-paper" x="2" y="42" width="356" height="132"/><text class="svg-m" x="4" y="28">/srv/app/reports</text>
+          <text class="svg-m" x="26" y="152" style="opacity:.75">july.pdf</text>
+          <rect class="svg-paper" x="492" y="42" width="360" height="132"/><text class="svg-m" x="494" y="28">/srv/app/config</text>
+          <text class="svg-m" x="552" y="152">db.properties</text>
+          <path class="trace-case" d="M24 88H352"/><path class="trace" d="M24 88H352"/>
+          <path d="M358 34V182M372 34V182" stroke="var(--c-checked)" stroke-width="7" fill="none"/>
+          <text class="svg-p" x="0" y="222" style="font-weight:700">Path is cleaned first. Request is refused.</text>
+        </svg>
+      </div>
+    </article>
+  </div>
+  <footer class="foot"><span class="tag is-ours">Our example</span><span class="tag is-background">Background</span><p class="source">MITRE CWE-22, Path Traversal [B9]</p></footer>
+  <aside class="notes"><p>Sample.</p></aside>
+</section>

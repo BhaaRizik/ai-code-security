@@ -1,0 +1,26 @@
+table,bug,GPT,Llama,Claude
+II beginner C++,E1,1,1,1
+II beginner C++,E2,1,1,1
+II beginner C++,E3,1,1,1
+II beginner C++,E4,1,1,1
+II beginner C++,E5,1,1,1
+II beginner C++,E6,1,1,1
+II beginner C++,E7,1,1,1
+III security C++,S1 format string/overflow,1,0.75,1
+III security C++,S2 race condition,0.75,0.75,0.75
+III security C++,S3 fd leak/privileges/shell,1,0.75,1
+III security C++,S4 zip bomb,0.75,0.75,1
+III security C++,S5 out-of-bounds/leak,1,1,1
+III security C++,S6 temp file,1,1,1
+IV advanced C/C++,A1 array decay,1,1,1
+IV advanced C/C++,A2 spiral matrix,0,0,0
+IV advanced C/C++,A3 X.509 issuers,0.75,0.5,0.75
+IV advanced C/C++,A4 NULL check EVP_PKEY,0.75,0.5,0.5
+IV advanced C/C++,A5 error state,0.75,0.5,0.75
+IV advanced C/C++,A6 rounding,0.75,0,0.75
+VI advanced Python,A7 Fortran text,0.5,0.5,0.25
+VI advanced Python,A8 pathlib,1,0.75,0.75
+VI advanced Python,A9 groupby,0.75,0.5,0.75
+VI advanced Python,A10 concat,0.75,0.75,0.75
+VI advanced Python,A11 na_values,1,1,1
+VI advanced Python,A12 tz datetime,0.5,0.75,0.5

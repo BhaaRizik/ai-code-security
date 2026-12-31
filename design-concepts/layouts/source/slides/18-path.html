@@ -1,0 +1,17 @@
+<section class="slide" id="workflow" data-layout="path">
+  <h2>A recommended workflow places a check at every stage before production</h2>
+  <div class="body l-path">
+    <div class="path-above"><svg class="scene" viewBox="0 0 1744 250" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g data-step="4"><path class="svg-back" d="M768 224V120H519V206"/><path d="M503 200h32l-16 26z" fill="var(--c-weak)"/></g></svg><p class="lead return-label" data-step="4">Problem found: fix and check again</p></div>
+    <ol class="path">
+      <li class="" data-step="1"><b>Requirements</b><span>What must be protected?</span></li>
+      <li class="is-untrusted" data-step="1"><b>AI generation</b><span>Small, focused changes</span></li>
+      <li class="is-untrusted is-check" data-step="2"><b>Human review</b><span>Can I explain every line?</span></li>
+      <li class="is-untrusted is-check" data-step="2"><b>Automated security checks</b><span>SAST and dependency scan</span></li>
+      <li class="is-untrusted is-check" data-step="3"><b>Testing</b><span>Normal and hostile input</span></li>
+      <li class="is-cleared is-check" data-step="3"><b>Approval</b><span>A named person decides</span></li>
+      <li class="is-cleared" data-step="3"><b>Production</b><span>Monitor and update</span></li>
+    </ol>
+  </div>
+  <footer class="foot"><span class="tag is-proposed">Recommended, not measured. No single tool guarantees security.</span><p class="source">Synthesis of P1 §7, P3 §7 and P4 §6.5. Background: NIST SP 800-218 [B5]; OWASP [B13–B15]. Stage order and wording are ours.</p></footer>
+  <aside class="notes"><p>Specimen.</p></aside>
+</section>

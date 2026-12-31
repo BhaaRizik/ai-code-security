@@ -1,0 +1,53 @@
+<section class="slide" id="tokens" data-layout="loop" data-transition="push" data-transition-dur="0.6" data-minutes="2.5">
+  <h2>A language model writes code by choosing one likely token after another</h2>
+  <div class="body">
+<!-- 06-loop: Slide 6, whole .body. Builds 1-5. Bar lengths are illustrative; prompt and tokens are our illustration. Generated: change source/tools/gen-viz.mjs, then paste. -->
+<div class="l-loop viz-gen">
+<ol class="loop">
+  <li id="gen-prompt"><h3>Prompt</h3><p>“Query the customer table”</p></li>
+  <li id="gen-tokens"><h3>Tokens</h3><div class="tokens" data-step="1" data-anim="stagger" data-stagger-anim="fade-right"><span class="token">Query</span><span class="token">the</span><span class="token">customer</span><span class="token">table</span></div></li>
+  <li id="gen-next"><h3>Likely next tokens</h3><div data-step="2" data-anim="viz-row"><ul class="gen-cands">
+    <li><span class="token vz-val to-chosen" data-focus-at="3,4,5"><span>createStatement</span></span><i class="gen-bar vz-band w3"></i></li>
+    <li><span class="token vz-val"><span>prepareStatement</span></span><i class="gen-bar vz-band w2"></i></li>
+    <li><span class="token vz-val"><span>close</span></span><i class="gen-bar vz-band w1"></i></li>
+  </ul><p class="small muted">Bar lengths are illustrative</p></div></li>
+  <li id="gen-choose"><h3>Choose one</h3><div data-step="3" data-anim="fade" data-dur=".25" data-delay=".5"><span class="token is-chosen"><span>createStatement</span></span></div></li>
+  <li class="way-back" aria-hidden="true"></li>
+  <li class="way-back gen-way" aria-hidden="true" data-step="4" data-anim="viz-lap"></li>
+  <li class="way-back gen-label"><span>Repeat</span></li>
+</ol>
+<div class="grow-line" id="gen-line" aria-label="connection.createStatement()"><span>connection.</span><span class="gen-caret" data-step-out="3"><i class="caret"></i></span><span data-step="3" data-delay="1.2" data-anim="fade">createStatement</span><span class="gen-caret" data-step="3" data-step-out="4" data-anim="fade" data-delay="1.2"><i class="caret"></i></span><span data-step="4" data-delay=".9" data-anim="fade">(</span><span data-step="4" data-delay="1.9" data-anim="fade">)</span><span class="gen-caret" data-step="4" data-anim="fade" data-delay="1.9"><i class="caret"></i></span></div>
+<p class="takeaway" id="gen-callout" data-step="5">This basic loop has no separate security check. Some tools add filters around it.</p>
+</div>
+  </div>
+  <footer class="foot"><span class="tag is-paper"><span>P1, P4</span></span><span class="tag is-ours">Our illustration</span><p class="source">Negri-Ribalta et al. 2024, §2.1 [P1]; Kharma et al. 2026, §3.1 [P4]. Candidate tokens are our illustration.</p></footer>
+  <div class="fly" id="gen-fly" aria-hidden="true"><span class="token is-chosen"><span>createStatement</span></span></div>
+  <aside class="notes">
+    <ol class="cues">
+      <li data-build="0">The loop. <em>Next click: The prompt splits into tokens.</em></li>
+      <li data-build="1">Tokens. <em>Next click: Three candidate tokens with bars.</em></li>
+      <li data-build="2">Candidates. <em>Next click: One is chosen and joins the code line.</em></li>
+      <li data-build="3">Choice. <em>Next click: The loop runs twice more and the line grows.</em></li>
+      <li data-build="4">Repeat. <em>Next click: The callout appears.</em></li>
+      <li data-build="5">What is missing. <em>Next click: next slide, “Studies find vulnerabilities in AI code, but their rates measure different things”.</em></li>
+    </ol>
+    <h4>Say</h4>
+    <p><b>[B0]</b> When we say “AI writes code”, we usually mean a large language model. This is a program that has learned patterns from a very large amount of text, including source code. Here is the basic process, simplified.</p>
+    <p><b>[B1]</b> First, our request is cut into small pieces. They are called tokens. A token can be a word, a part of a word, or a symbol such as a bracket.</p>
+    <p><b>[B2]</b> Then the model calculates which token is likely to come next. It does not give one answer. It gives many candidates, and each one has a probability. On the screen you see three possible continuations of the same line. The bars are only an illustration, not measured values.</p>
+    <p><b>[B3]</b> One token is chosen. Often it is the most likely one. A setting called temperature controls how often a less likely token is chosen. This is one reason why the same question can give you different code.</p>
+    <p><b>[B4]</b> The chosen token is added to the text, and the process starts again. Token after token, we get a line, then a function, then a file.</p>
+    <p><b>[B5]</b> Now look at what this loop asks. It asks: what is likely to come next? It has no separate step that asks: is this secure? The model may have learned secure patterns, and it can produce them. But likely and secure are two different properties.</p>
+    <p>Some products add other steps around the model, for example filters or automatic tests. I describe only the basic loop here.</p>
+    <h4>Key points</h4>
+    <p>Token, probability, choice, repeat; likely code is often good code, but likelihood is a different property from security.</p>
+    <h4>Context</h4>
+    <p>training can also include human feedback, and P1 mentions processing after generation. Do not claim that models “do not know” security.</p>
+    <h4>Ask</h4>
+    <p>optional: “If a pattern is very common in public code, does that make it safe?” Expected: no; common patterns can be old or insecure.</p>
+    <h4>Transition</h4>
+    <p>“That is how the code is produced. What do researchers find when they examine it?”</p>
+    <h4>Time</h4>
+    <p>2.5 min. Clock 12:30 to 15:00.</p>
+  </aside>
+</section>

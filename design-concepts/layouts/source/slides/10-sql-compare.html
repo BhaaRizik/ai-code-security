@@ -1,0 +1,18 @@
+<section class="slide" id="sqli-compare" data-layout="sql-compare">
+  <h2>SQL injection happens when user input becomes part of the command</h2>
+  <div class="body l-sql">
+    <div class="pipe">
+      <div class="station is-input"><div class="load"><span class="field"><span class="chip">tom' or '1'='1</span></span></div><p class="name">Input</p></div>
+      <div class="station is-value"><div class="load mono small"><b>command</b> , <span class="v">input</span></div><p class="name">Java code <small>Input is sent separately, as a value</small></p></div>
+      <div class="station is-value"><div class="load"><span class="slot"><span class="chip">tom' or '1'='1</span></span></div><p class="name">SQL query</p></div>
+      <div class="station is-value"><div class="load"><svg width="92" height="84" viewBox="0 0 92 84" aria-hidden="true"><path class="svg-paper" d="M3 15v54c0 7 19 12 43 12s43-5 43-12V15"/><ellipse class="svg-paper" cx="46" cy="15" rx="43" ry="12"/></svg></div><p class="name">Database</p></div>
+      <div class="station"><div class="load"><b class="num is-result">No rows</b></div><p class="name">Result</p></div>
+    </div>
+    <div class="compare-rows span-all">
+      <div><p class="compare-name"><span class="badge is-weak">Joined text</span></p><div class="sql"><span>SELECT account_balance FROM user_data WHERE user_name = 'tom<span class="leak"><span>' or '1'='1</span></span>'</span></div></div>
+      <div><p class="compare-name"><span class="badge is-checked"><span>Separate value</span></span></p><div class="sql"><span>SELECT account_balance FROM user_data WHERE user_name = <span class="slot"><span>?</span></span></span></div></div>
+    </div>
+  </div>
+  <footer class="foot"><span class="tag is-background">Background example (OWASP), used for teaching</span><p class="source">OWASP [B11, B12]; MITRE CWE-89 [B6]. Table data is illustrative. Not a finding of the five papers.</p></footer>
+  <aside class="notes"><p>Specimen.</p></aside>
+</section>

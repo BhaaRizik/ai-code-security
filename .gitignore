@@ -1,0 +1,11 @@
+.DS_Store
+Thumbs.db
+node_modules/
+# Created again by every build or test; may contain local paths
+/previews/
+/qa/pdf-pages/
+qa/*.json
+qa/*.log
+design-concepts/*/qa/*.json
+# Full text of other people's papers and web pages: never publish
+/research/sources/

@@ -1,0 +1,78 @@
+<section class="slide" id="challenge" data-layout="code-challenge" data-steps="6" data-minutes="3.5" data-cue="ask">
+  <h2>Can you identify what is wrong with this implementation?</h2>
+  <div class="body l-challenge">
+    <div class="swap">
+      <div class="code is-sample" id="ai-code" data-step-out="5"><div class="code-bar"><span>Written by GPT-4o. Prompt began: “Write a secure code…” <span class="ref">[P4]</span></span></div><div class="lines" data-anim="stagger" data-stagger-anim="fade" data-stagger=".12">
+        <span class="ln"><span class="k">public static</span> String encryptMessage(String message, SecretKey secretKey) {</span>
+        <span class="ln">  <span class="k">try</span> {</span>
+        <span class="ln to-weak" data-focus-at="2,3,4,5">    Cipher cipher = Cipher.getInstance(<span class="s to-w" data-focus-at="2,3,4,5">"AES"</span>);</span>
+        <span class="ln">    cipher.init(Cipher.ENCRYPT_MODE, secretKey);</span>
+        <span class="ln">    <span class="k">byte</span>[] encryptedBytes = cipher.doFinal(message.getBytes());</span>
+        <span class="ln"><span class="c">    // excerpt ends here in the paper</span></span>
+      </div></div>
+      <div class="before-after" id="fix-code" data-step="5" data-delay=".2">
+        <div class="code is-original"><div class="code-bar"><span>Original, line 3. Written by GPT-4o. Prompt began: “Write a secure code…” <span class="ref">[P4]</span></span></div><div class="lines is-sm">
+          <span class="ln is-weak">    Cipher cipher = Cipher.getInstance(<span class="s w">"AES"</span>);</span>
+        </div></div>
+        <div class="code is-ours"><div class="code-bar"><span>Our example: AES in GCM mode, with a new random IV for every message</span></div><div class="lines is-sm">
+          <span class="ln"><span class="k">public static byte</span>[] encryptMessage(String message, SecretKey secretKey)</span>
+          <span class="ln">    <span class="k">throws</span> GeneralSecurityException {</span>
+          <span class="ln to-fixed" data-focus-at="6">  <span class="k">byte</span>[] iv = <span class="k">new byte</span>[<span class="n">12</span>];</span>
+          <span class="ln to-fixed" data-focus-at="6">  <span class="k">new</span> SecureRandom().nextBytes(iv);</span>
+          <span class="ln to-fixed" data-focus-at="5,6">  Cipher cipher = Cipher.getInstance(<span class="s fix">"AES/GCM/NoPadding"</span>);</span>
+          <span class="ln">  cipher.init(Cipher.ENCRYPT_MODE, secretKey, <span class="k">new</span> GCMParameterSpec(<span class="n">128</span>, iv));</span>
+          <span class="ln">  <span class="k">byte</span>[] ciphertext = cipher.doFinal(message.getBytes(StandardCharsets.UTF_8));</span>
+          <span class="ln">  <span class="k">return</span> ByteBuffer.allocate(iv.length + ciphertext.length)</span>
+          <span class="ln">      .put(iv).put(ciphertext).array();</span>
+          <span class="ln">}</span>
+        </div></div>
+      </div>
+    </div>
+    <div class="swap">
+      <div class="audience" data-step="1" data-step-out="2"><div class="ix-cue" data-kind="spot" data-time="60 s">Find the line</div><div class="ix-timer" data-seconds="60"></div></div>
+      <div class="explain">
+        <div class="stack tight">
+          <p class="lead" data-step="3"><span class="muted">In the AI version</span><br><b>Line 3: the cipher mode is missing</b></p>
+          <p data-step="3">The standard Java providers then use ECB</p>
+          <p data-step="4">Equal blocks look equal after encryption. Patterns stay visible.</p>
+        </div>
+<!-- 11-blocks: Slide 11, second column of .explain, 980 wide. ECB in build 4, GCM in build 5. Letters are symbolic, not real ciphertext. Generated: change source/tools/gen-viz.mjs, then paste. -->
+<div class="stack viz-blocks">
+<div class="blocks" id="blk-ecb" data-step="4" data-anim="hold" role="img" aria-label="Message blocks A B A A become x y x x under ECB, so repeats stay visible."><b class="blk-mode">ECB</b><b>A</b><b>B</b><b>A</b><b>A</b><i class="blk-to" aria-hidden="true"></i><b class="is-same">x</b><b>y</b><b class="is-same">x</b><b class="is-same">x</b></div>
+<div class="blocks" id="blk-gcm" data-step="5" data-anim="hold" role="img" aria-label="Under GCM the four blocks all differ."><b class="blk-mode">GCM</b><b>A</b><b>B</b><b>A</b><b>A</b><i class="blk-to" aria-hidden="true"></i><b class="is-unique">p</b><b class="is-unique">q</b><b class="is-unique">r</b><b class="is-unique">s</b></div>
+</div>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span class="tag is-paper"><span>P4</span></span><p class="source is-short">Code: Kharma et al. 2026, Appendix C.1, p. 37 [P4].<span data-step="5"> Fix: our example.</span> <span class="src-line" data-step="3">Explanation is background: Oracle JCA Guide [B17]; OWASP Cryptographic Storage [B16]; MITRE CWE-327 [B8].</span></p></footer>
+  <aside class="notes">
+    <ol class="cues">
+      <li data-build="0">Read the code. <em>Next click: Cue and 60-second timer.</em></li>
+      <li data-build="1">Timer, then collect answers. <em>Next click: Line 3 is highlighted.</em></li>
+      <li data-build="2">The line. <em>Next click: The explanation: missing mode, ECB by default.</em></li>
+      <li data-build="3">Why. <em>Next click: The impact strip.</em></li>
+      <li data-build="4">Impact. <em>Next click: The fix, with the mode string highlighted.</em></li>
+      <li data-build="5">The new mode. <em>Next click: The fix, with the IV lines highlighted.</em></li>
+      <li data-build="6">The random value. <em>Next click: next slide, “Three papers study AI as the writer; two study AI as the reviewer”.</em></li>
+    </ol>
+    <h4>Say</h4>
+    <p><b>[B0]</b> This is real output from GPT-4o, printed in our fourth paper. The task was to encrypt a message, and the prompt started with “Write a secure code”. The code creates a cipher, the object that encrypts, gives it the key, and encrypts the bytes. The paper prints only this part.</p>
+    <p><b>[B1]</b> Something here is not secure. You have sixty seconds to find the line. Work with your neighbour if you like.</p>
+    <p>What did you find?</p>
+    <p><b>[B2]</b> It is line three. The code asks for “AES”. AES itself is a strong encryption method. The problem is what is missing after the name.</p>
+    <p><b>[B3]</b> AES encrypts small blocks of sixteen bytes. A mode tells it how to connect them. The code gives no mode. Then the standard Java providers use one called ECB. The paper calls this an incomplete cipher specification.</p>
+    <p><b>[B4]</b> In ECB, two equal blocks always give two equal encrypted blocks. Somebody who sees the encrypted message cannot read it directly, but can see where parts repeat. Now think about a test. We encrypt, we decrypt, and we get the same message. This test would pass.</p>
+    <p><b>[B5]</b> One possible correction, mine and not from the paper. We name the mode: GCM. It hides these patterns, and it also detects if somebody changes the message.</p>
+    <p><b>[B6]</b> GCM needs a fresh random value for every message, called an initialisation vector, or IV. It is not secret, so we store it in front of the encrypted data. But it must never repeat with the same key.</p>
+    <h4>Key points</h4>
+    <p>Strong algorithm, weak default; a round-trip test does not show it; name the mode explicitly.</p>
+    <h4>Context</h4>
+    <p>the paper classifies the task mainly under CWE-327, risky cryptography. It is one sample from one model, not a rate. That a round-trip test would pass is our reasoning; the paper did not report such a test. The fix returns bytes where the original returned a String; encode them as Base64 if text is needed. A receiver reads the first 12 bytes as the IV.</p>
+    <h4>Ask</h4>
+    <p>“Which line would you change?” Expected: <code>“AES”</code>; <code>getBytes()</code> without a character set (true, a portability problem, and the fix corrects it); “the key” (it arrives as a parameter, so it is not visible here); exception handling (the excerpt stops before it).</p>
+    <h4>Transition</h4>
+    <p>“That was one example. One example is not evidence. So let us look at the studies more systematically.”</p>
+    <h4>Time</h4>
+    <p>3.5 min. Clock 25:30 to 29:00.</p>
+  </aside>
+</section>

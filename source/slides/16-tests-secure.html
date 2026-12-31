@@ -1,0 +1,43 @@
+<section class="slide" id="tests-secure" data-layout="question-chart" data-minutes="2.5" data-cue="discuss">
+  <h2 class="question" data-focus-at="0,1">If AI-generated code passes functional tests, should we consider it secure?</h2>
+  <div class="body l-answer">
+    <!-- 16-perry: Slide 16, first column of .l-answer (about 970 wide, 560 or more high). Builds 2-3. Data: charts/perry.js -->
+<div class="viz-layers">
+  <div data-step="2" data-anim="fade" data-delay=".5" role="img" aria-label="Answers to one encryption task, percent of each group. Correct but insecure: 36 with AI, 14 without."><div class="pa-chart" data-chart="perry-insecure"></div></div>
+  <div data-step="3" data-anim="fade" role="img" aria-label="Correct and secure: 21 with AI, 43 without."><div class="pa-chart" data-chart="perry-secure"></div></div>
+</div>
+    <div class="stack"><p class="lead" data-step="4">How security and correctness relate in generated code has not been fully studied <span class="ref">[P1]</span></p>
+      <p class="answer" data-step="5">Passing tests shows that the tested behaviour works. Security needs its own checks.</p></div>
+    <div class="audience at-bottom" data-step="1" data-step-out="2"><div class="ix-cue" data-kind="discuss" data-time="30 s">Discuss with your neighbour</div><div class="ix-timer" data-seconds="30"></div></div>
+  </div>
+  <footer class="foot"><p class="source" data-step="2">Perry et al. 2023, as reported in P1, §5.3.1; people working with and without a Codex-era assistant; group sizes not given in P1. Open question: P1, footnote 9, p. 11.</p></footer>
+  <aside class="notes">
+    <ol class="cues">
+      <li data-build="0">Read the question. <em>Next click: Cue and 30-second timer.</em></li>
+      <li data-build="1">Discussion. <em>Next click: The pair “Correct but insecure”.</em></li>
+      <li data-build="2">Correct but insecure. <em>Next click: The pair “Correct and secure”.</em></li>
+      <li data-build="3">Correct and secure. <em>Next click: The open question.</em></li>
+      <li data-build="4">What we do not know. <em>Next click: The answer.</em></li>
+      <li data-build="5">Answer. <em>Next click: next slide, “Each security measure helps with something and misses something”.</em></li>
+    </ol>
+    <h4>Say</h4>
+    <p><b>[B0]</b> If AI-generated code passes the functional tests, should we consider it secure?</p>
+    <p><b>[B1]</b> Discuss it with your neighbour for thirty seconds. Try to give one reason.</p>
+    <p>What did you decide?</p>
+    <p><b>[B2]</b> Here is one result. In a study by Perry and colleagues, people solved an encryption task in Python, with or without an AI assistant. With it, thirty-six percent of the answers were correct but insecure. Without it, fourteen percent.</p>
+    <p><b>[B3]</b> And twenty-one percent were correct and secure with the assistant, against forty-three percent without it. So in this task, correct and secure were two different things, in both groups.</p>
+    <p><b>[B4]</b> The limit: this is one task, with people, and with an older model. Our first paper says that a full study of security and correctness in generated code still has to be done. So correct but insecure code exists, but we do not know how common it is.</p>
+    <p><b>[B5]</b> My answer: when tests pass, we know that the tested behaviour works. That is valuable. For security, we need separate checks.</p>
+    <p>But do not conclude that AI code is always worse than human code. Studies in the C language did not find that. The review calls a general conclusion “premature”.</p>
+    <h4>Key points</h4>
+    <p>Correct but insecure exists in both groups; how common it is among passing code is unknown; AI against human is unresolved.</p>
+    <h4>Context</h4>
+    <p>the data comes from Perry et al. as reported in P1; we did not read the original. The studies in C are Asare et al. 2023 and Sandoval et al. 2023, also through P1. If someone asks whether better models solve this: in P3 the model with the highest pass rate (77.04%) also had the most reported issues (7,225), but the lowest number of issues per line. The answer depends on the measure, and there were only five models.</p>
+    <h4>Ask</h4>
+    <p>“Should we consider it secure? Why?” Expected: “No, tests only cover expected input” (slide 4); “the encryption example would pass” (slide 11); “Yes, if the tests include security tests”. Reply to the last one: “Good. Then we have added a security check, and it covers the cases somebody thought of.”</p>
+    <h4>Transition</h4>
+    <p>“So which checks do we have, and what can each one do?”</p>
+    <h4>Time</h4>
+    <p>2.5 min. Clock 37:00 to 39:30.</p>
+  </aside>
+</section>

@@ -1,0 +1,48 @@
+<section class="slide" id="measures" data-layout="table" data-transition="push" data-transition-dur="0.6" data-minutes="2">
+  <h2>Each security measure helps with something and misses something</h2>
+  <div class="body">
+    <table class="measures"><thead><tr><th>Stage</th><th>Measure</th><th>Strength</th><th>Limit</th></tr></thead>
+      <tbody>
+        <tr data-step="1"><th class="stage" rowspan="3">Before</th><td>Threat modeling</td><td><span class="helps">Asks what can go wrong</span></td><td><span class="limits">Needs time and system knowledge</span></td></tr>
+        <tr data-step="1" data-delay=".12"><td>Coding standards</td><td><span class="helps">Shared secure patterns</span></td><td><span class="limits">Must be applied and checked</span></td></tr>
+        <tr data-step="1" data-delay=".24"><td>Secure prompting</td><td><span class="helps">States the requirement</span></td><td><span class="limits">No significant effect found <span class="ref">[P4]</span></span></td></tr>
+      </tbody>
+      <tbody>
+        <tr data-step="2"><th class="stage" rowspan="4">On the code</th><td>Human review</td><td><span class="helps">Understands context</span></td><td><span class="limits">Mistakes may be hard to spot <span class="ref">[P1]</span></span></td></tr>
+        <tr data-step="2" data-delay=".12"><td>Static analysis (SAST)</td><td><span class="helps">Runs on every change</span></td><td><span class="limits">Misses flaws, false alarms</span></td></tr>
+        <tr data-step="3"><td>Dependency scan (SCA)</td><td><span class="helps">Finds known flaws in libraries</span></td><td><span class="limits">Does not check your own code</span></td></tr>
+        <tr data-step="3" data-delay=".12"><td>Security tests</td><td><span class="helps">Tries hostile input</span></td><td><span class="limits">Covers only the chosen cases</span></td></tr>
+      </tbody>
+      <tbody>
+        <tr data-step="4"><th class="stage" rowspan="1">Always</th><td>Developer responsibility</td><td><span class="helps">Someone owns the decision</span></td><td><span class="limits">Training effect not studied <span class="ref">[P1]</span></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <footer class="foot"><span class="tag is-proposed">Recommended practice. None of the five papers measured the full combination.</span><p class="source">P1 §5.4, §7; P3 §5, §7; P4 §6.3, §6.5, §7. Background: NIST SP 800-218 [B5]; OWASP [B13, B14, B15]. Security-test and coding-standard limits: our summary.</p></footer>
+  <aside class="notes">
+    <ol class="cues">
+      <li data-build="0">How to read the table. <em>Next click: “Before” rows.</em></li>
+      <li data-build="1">Before the code. <em>Next click: “On the code” rows: human review and SAST.</em></li>
+      <li data-build="2">People and static analysis. <em>Next click: “On the code” rows: SCA and security tests.</em></li>
+      <li data-build="3">Libraries and security tests. <em>Next click: “Always” row.</em></li>
+      <li data-build="4">Responsibility. <em>Next click: next slide, “A recommended workflow puts four checks between AI generation and production”.</em></li>
+    </ol>
+    <h4>Say</h4>
+    <p><b>[B0]</b> Here are eight measures, with what each one helps with and what it misses. These are recommendations. No paper today measured how well the full combination works.</p>
+    <p><b>[B1]</b> Before we have code: threat modeling. We sit together and ask, “What can go wrong here?” Coding standards give the team safe patterns, for example “always use parameterised queries”. We can also ask for security in the prompt. No significant effect was found, so this does not replace the other measures.</p>
+    <p><b>[B2]</b> Then a person reads the code. A person knows the rules, for example who may see which data. But mistakes that look correct are easy to miss. Static analysis, or SAST, reads the code without running it. It can check every change, but it misses many flaws and sometimes gives false alarms.</p>
+    <p><b>[B3]</b> Dependency scanning, or SCA, checks the external libraries against lists of known vulnerabilities. It does not check the code that you wrote. Security tests run the program with hostile input. They test only the cases that we chose.</p>
+    <p><b>[B4]</b> And a developer is always responsible. “The AI wrote it” does not change who approves the code.</p>
+    <p>The limit of one measure is often the strength of another.</p>
+    <h4>Key points</h4>
+    <p>Read both columns; combine measures; recommended, not measured.</p>
+    <h4>Context</h4>
+    <p>P1 found no study that tested how well user education works. P1 also says that the best combination of measures still needs experimental data. P3’s recommendation for static analysis comes from a vendor of such a tool.</p>
+    <h4>Ask</h4>
+    <p>optional: “Which measure would find the missing access check in the transfer function?” Expected: human review or threat modeling; a scanner often cannot know the rule.</p>
+    <h4>Transition</h4>
+    <p>“Now we put these measures in order.”</p>
+    <h4>Time</h4>
+    <p>2.0 min. Clock 39:30 to 41:30.</p>
+  </aside>
+</section>

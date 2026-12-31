@@ -1,0 +1,56 @@
+<section class="slide" id="workflow" data-layout="path" data-minutes="1.5">
+  <h2>A recommended workflow puts four checks between AI generation and production</h2>
+  <div class="body">
+<!-- 18-workflow: Slide 18, whole .body. Builds 1-4. Line and station marks stand from build 0, labels are revealed. The SVG sits directly on the path line; only its files move, centred on the marks. Generated: change source/tools/gen-viz.mjs, then paste. -->
+<div class="l-path viz-path">
+<svg id="viz-files" class="vz" width="1744" height="336" viewBox="0 0 1744 336" role="img" aria-label="A code file travels along the stations. A problem found at the automated security checks sends it back to human review.">
+<g class="" data-step="1" data-anim="viz-travel" id="flow-file-1" data-step-out="2" data-from-x="-249.14"><g class=""><path d="M216.14 186h65l27 27v89h-92z" class="vz-paper"/><path d="M235.14 234h48m-48 22h54m-54 22h34" class="vz-thin"/></g>
+</g>
+<g class="" data-step="2" data-anim="viz-travel" id="flow-file-2" data-step-out="3" data-from-x="-510.29"><g class=""><path d="M726.43 186h65l27 27v89h-92z" class="vz-paper"/><path d="M745.43 234h48m-48 22h54m-54 22h34" class="vz-thin"/></g>
+</g>
+<g class="" data-step="3" data-anim="viz-travel" id="flow-file-3" data-from-x="-735.43"><g class="is-checked"><path d="M1461.86 186h65l27 27v89h-92z" class="vz-paper"/><rect x="1482.86" y="226" width="50" height="50" class="vz-fill"/><path d="M1492.86 252l11 11l19 -23" class="vz-cut"/></g>
+</g>
+<g class="is-weak" data-step="4" data-anim="hold" id="flow-return"><path d="M772.43 318V112H523.29V284" class="vz-line vz-heavy vz-draw vz-k"/><path d="M523.29 309l15-28h-30z" class="vz-head vz-k"/><path d="M523.29 34.44l25.76 43.7h-51.52z" class="vz-fill"/><path d="M523.29 51.92v11.04" class="vz-cut"/><circle cx="523.29" cy="70.32" r="2.53" class="vz-cutf"/><text x="565.29" y="72" class="vz-h vz-kt">Problem found: fix and check again</text></g>
+<g class="fly" id="fly-file" data-to-check="249.14" data-to-end="984.57"><path d="M477.29 186h65l27 27v89h-92z" class="vz-paper"/><path d="M496.29 234h48m-48 22h54m-54 22h34" class="vz-thin"/><g class="is-weak" id="fly-file-bad"><path d="M523.29 233.56l30.24 51.3h-60.48z" class="vz-fill"/><path d="M523.29 254.08v12.96" class="vz-cut"/><circle cx="523.29" cy="275.68" r="2.97" class="vz-cutf"/></g>
+<g class="is-checked" id="fly-file-ok"><rect x="498.29" y="226" width="50" height="50" class="vz-fill"/><path d="M508.29 252l11 11l19 -23" class="vz-cut"/></g>
+</g>
+</svg>
+<ol class="path">
+  <li id="flow-1" class=""><b data-step="1">Requirements</b><span data-step="1">What must be protected?</span></li>
+  <li id="flow-2" class="is-untrusted"><b data-step="1">AI generation</b><span data-step="1">Small, focused changes</span></li>
+  <li id="flow-3" class="is-untrusted is-check"><b data-step="2">Human review</b><span data-step="2">Can I explain every line?</span></li>
+  <li id="flow-4" class="is-untrusted is-check"><b data-step="2">Automated security checks</b><span data-step="2">Code and library scans</span></li>
+  <li id="flow-5" class="is-untrusted is-check"><b data-step="3">Testing</b><span data-step="3">Normal and hostile input</span></li>
+  <li id="flow-6" class="is-cleared is-check"><b data-step="3">Approval</b><span data-step="3">A named person decides</span></li>
+  <li id="flow-7" class="is-cleared"><b data-step="3">Production</b><span data-step="3">Monitor and update</span></li>
+</ol>
+</div>
+  </div>
+  <footer class="foot"><span class="tag is-proposed">Recommended, not measured. No single tool guarantees security.</span><p class="source">Synthesis based on recommendations in P1 §7, P3 §7 and P4 §6.5. Background: NIST SP 800-218 [B5]; OWASP [B13–B15]. Stage order and wording are ours.</p></footer>
+  <aside class="notes">
+    <ol class="cues">
+      <li data-build="0">The idea. <em>Next click: The names of the first two stations: requirements and AI generation.</em></li>
+      <li data-build="1">Before and during generation. <em>Next click: Human review and automated security checks.</em></li>
+      <li data-build="2">The first checks. <em>Next click: Testing, approval and production.</em></li>
+      <li data-build="3">The last steps. <em>Next click: The return arrow and the file that is sent back.</em></li>
+      <li data-build="4">The way back. <em>Next click: next slide, “You are reviewing this pull request. What would you check before approving it?”.</em></li>
+    </ol>
+    <h4>Say</h4>
+    <p><b>[B0]</b> This order is our synthesis of the recommendations in the papers and general secure development practice.</p>
+    <p><b>[B1]</b> We start with requirements. What data do we have, and who may use it? Then the AI generates code, in small changes that a person can really read.</p>
+    <p><b>[B2]</b> Then a person reviews the code. A good test is: can I explain every line? After that, automatic tools check the code and the libraries.</p>
+    <p><b>[B3]</b> Then we test, with normal input and with hostile input. A named person approves the change. After the release, we continue to watch, because new vulnerabilities can become known later.</p>
+    <p><b>[B4]</b> When a check finds a problem, the code is corrected, and it goes through the checks again. That is also true when the AI writes the correction. A new version is new code.</p>
+    <p>As the fourth paper says: treat AI-generated code as untrusted input, and scan it and review it before deployment.</p>
+    <h4>Key points</h4>
+    <p>Four checks between generation and production; corrections are checked again; nobody has measured this workflow in our papers.</p>
+    <h4>Context</h4>
+    <p>automatic repair is only partly successful in older studies. For example, 29.6% of the valid programs in a SQL injection scenario were repaired (Pearce et al. 2023, as reported in P1). This supports checking corrections again.</p>
+    <h4>Ask</h4>
+    <p>none.</p>
+    <h4>Transition</h4>
+    <p>“Let us use it. You are now the person in the third step, the human reviewer.”</p>
+    <h4>Time</h4>
+    <p>1.5 min. Clock 41:30 to 43:00.</p>
+  </aside>
+</section>

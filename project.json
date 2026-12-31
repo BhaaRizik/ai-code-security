@@ -1,0 +1,20 @@
+{
+  "name": "ai-code-security",
+  "title": "Security of AI-Generated Code",
+  "lang": "en",
+  "createdAt": "2026-12-25T08:48:43.255Z",
+  "stage": "delivered",
+  "researchMode": "C",
+  "approvals": {
+    "storyline": "2026-12-25: approved by orchestrator under user delegation (22 slides; 23 in production, references split into 22 and 23)",
+    "design": "2026-12-25: concept Trace, motion subtle, approved by orchestrator under user delegation"
+  },
+  "files": {
+    "brief": "brief.md",
+    "storyline": "storyline.md",
+    "design": "design-proposal.md",
+    "approvals": "approvals.md",
+    "quality": "quality-report.md",
+    "presenterGuide": "presenter-guide.md"
+  }
+}

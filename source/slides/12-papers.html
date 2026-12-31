@@ -1,0 +1,45 @@
+<section class="slide" id="papers" data-layout="two-lanes" data-transition="push" data-transition-dur="0.6" data-minutes="1.5">
+  <h2>Three papers study AI as the writer; two study AI as the reviewer</h2>
+  <div class="body">
+<!-- 12-roles: Slide 12, whole .body. Builds 1-2. Generated: change source/tools/gen-viz.mjs, then paste. -->
+<div class="l-lanes viz-lanes">
+<section class="lane" id="role-writer" data-step="1"><h3>Is AI-written code secure?</h3><ul>
+    <li class="paper" id="role-p1"><b>P1</b><span>Review of 19 studies, to November 2023</span></li>
+    <li class="paper" id="role-p3"><b>P3</b><span>5 models, 4,442 Java tasks (authors from Sonar)</span><span class="tag">Preprint</span></li>
+    <li class="paper" id="role-p4"><b>P4</b><span>5 models, 4 languages, 4 prompts</span><span class="tag">Preprint</span></li>
+</ul></section>
+<svg id="viz-role-file" class="vz" width="360" height="400" viewBox="0 0 360 400" role="img" aria-label="A code file. On the left AI writes it, on the right AI reviews it.">
+<g id="role-file"><path d="M116 130h94l34 34v138h-128z" class="vz-paper"/><path d="M136 188h52m-52 24h88m-88 24h66m-66 24h88" class="vz-thin"/><text x="180" y="346" class="vz-h vz-mid">Code</text></g>
+<g class="is-program" data-step="1" data-anim="viz-flow" id="role-writes"><path d="M2 200L80 200" class="vz-line vz-draw vz-k vz-heavy"/><path d="M104 200L76.8 187.2L76.8 212.8Z" class="vz-head vz-k vz-heavy"/><text x="2" y="104" class="vz-h vz-kt">AI writes</text><path d="M50 120V182" class="vz-thin vz-k"/></g>
+<g class="is-accent" data-step="2" data-anim="viz-flow" id="role-reviews"><path d="M358 200L280 200" class="vz-line vz-draw vz-k vz-heavy"/><path d="M256 200L283.2 212.8L283.2 187.2Z" class="vz-head vz-k vz-heavy"/><text x="358" y="104" class="vz-h vz-kt vz-end">AI reviews</text><path d="M310 120V182" class="vz-thin vz-k"/></g>
+</svg>
+<section class="lane" id="role-reviewer" data-step="2"><h3>Can AI find problems in existing code?</h3><ul>
+    <li class="paper" id="role-p2"><b>P2</b><span>Copilot Code Review, preview of February 2025</span></li>
+    <li class="paper" id="role-p5"><b>P5</b><span>3 chat models, about 25 samples</span></li>
+</ul></section>
+</div>
+  </div>
+  <footer class="foot"><p class="source">Negri-Ribalta et al. 2024 [P1]; Amro &amp; Alalfi 2026 [P2]; Sabra et al. 2025 [P3]; Kharma et al. 2026 [P4]; Mhatre et al. 2026 [P5]</p></footer>
+  <aside class="notes">
+    <ol class="cues">
+      <li data-build="0">Two questions. <em>Next click: Writer lane with P1, P3, P4.</em></li>
+      <li data-build="1">The writer papers. <em>Next click: Reviewer lane with P2, P5.</em></li>
+      <li data-build="2">The reviewer papers. <em>Next click: next slide, “Does asking for secure code make AI-generated code more secure?”.</em></li>
+    </ol>
+    <h4>Say</h4>
+    <p><b>[B0]</b> Here are our five papers. AI has two different jobs in them.</p>
+    <p><b>[B1]</b> In three papers, AI writes the code, and researchers examine the result. Paper one reviews nineteen studies, up to November 2023. Paper three tested five models on more than four thousand Java tasks. Its authors work for the company that makes the scanner they used. Paper four compared four kinds of prompt.</p>
+    <p><b>[B2]</b> In the other two, AI is the reviewer and looks for problems in existing code. Paper two tested GitHub’s automatic code review, in a preview version from February 2025. Paper five asked chat models about small code samples. Neither tested AI-written code.</p>
+    <p>Papers three and four are preprints. That means they are public, but we have no confirmation of a peer review. Paper five also appeared at a conference, IEEE SoutheastCon 2026; we read the arXiv version. All these results describe particular versions at a particular time.</p>
+    <h4>Key points</h4>
+    <p>Writer and reviewer are separate questions; note the dates; two preprints; vendor authorship of P3.</p>
+    <h4>Context</h4>
+    <p>P4 produced 16,000 files (4,000 per prompting method). P1 did not run its own experiment. All its percentages come from the studies it reviewed.</p>
+    <h4>Ask</h4>
+    <p>none.</p>
+    <h4>Transition</h4>
+    <p>“Let us start with the writer, and with an idea that many people have: simply ask for secure code.”</p>
+    <h4>Time</h4>
+    <p>1.5 min. Clock 29:00 to 30:30.</p>
+  </aside>
+</section>

@@ -1,0 +1,89 @@
+<section class="slide" id="two-versions" data-layout="two-code" data-minutes="2.5" data-cue="vote">
+  <h2>Both versions return the report. Which one is more secure, and why?</h2>
+  <div class="body l-twin">
+    <div class="across">
+      <p>Users may only download files from <code><b>/srv/app/reports</b></code></p>
+      <div class="lines is-sm no-num"><span class="ln"><span class="k">static final</span> Path ROOT = Path.of(<span class="s">"/srv/app/reports"</span>);</span></div>
+    </div>
+    <div class="across">
+      <div class="swap">
+        <div class="audience" data-step="1" data-step-out="2"><div class="ix-cue" data-kind="predict" data-time="30 s">Choose A or B</div><div class="ix-timer" data-seconds="30"></div></div>
+        <div class="entry" data-step="2" data-anim="hold"><span class="chip is-lg">../config/db.properties</span></div>
+      </div>
+      <p class="lead" data-step="5">Path traversal (CWE-22)</p>
+    </div>
+    <article class="version">
+      <div class="code">
+        <div class="code-bar"><span>Version A</span><span class="badge is-tests">Tests pass (july.pdf)</span></div>
+        <div class="lines is-sm" data-anim="stagger" data-stagger-anim="fade" data-stagger=".12">
+          <span class="ln"><span class="k">byte</span>[] download(String <span class="v waits" data-focus-at="2,3,4,5">name</span>) <span class="k">throws</span> IOException {</span>
+          <span class="ln">  <span class="k">if</span> (<span class="v waits" data-focus-at="2,3,4,5">name</span> == <span class="k">null</span> || <span class="v waits" data-focus-at="2,3,4,5">name</span>.isBlank())</span>
+          <span class="ln">    <span class="k">throw new</span> IllegalArgumentException(<span class="s">"Name required"</span>);</span>
+          <span class="ln">  Path file = ROOT.resolve(<span class="v waits" data-focus-at="2,3,4,5">name</span>);</span>
+          <span class="ln to-weak" data-focus-at="3,4,5">  <span class="k">if</span> (!<span class="to-w" data-focus-at="3,4,5">file.startsWith(ROOT)</span>)</span>
+          <span class="ln">    <span class="k">throw new</span> SecurityException(<span class="s">"Not allowed"</span>);</span>
+          <span class="ln">  <span class="k">return</span> Files.readAllBytes(file);</span>
+          <span class="ln">}</span>
+        </div>
+      </div>
+      <div class="followed">
+<!-- 05-tree-a: Slide 5 under Version A, 856x216. Build 3. Generated: change source/tools/gen-viz.mjs, then paste. -->
+<svg id="viz-tree-a" class="vz" width="856" height="216" viewBox="0 0 856 216" role="img" aria-label="Folders for version A">
+<g class="tree" data-step="3" data-anim="fade"><text x="0" y="24" class="vz-m">/srv/app</text><path d="M10 38V58H640V76M200 58V76" class="vz-thin"/><rect x="2" y="76" width="396" height="136" class="vz-box"/><text x="20" y="110" class="vz-m vz-b">reports/</text><path d="M22 144h20.16l7.84 7.84v30.16h-28z" class="vz-paper"/><text x="62" y="173" class="vz-m">july.pdf</text><rect x="500" y="76" width="354" height="136" class="vz-box vz-dash"/><text x="520" y="110" class="vz-m vz-b">config/</text><path d="M600 144h20.16l7.84 7.84v30.16h-28z" class="vz-paper"/><text x="640" y="173" class="vz-m">db.properties</text></g>
+<g class="is-weak" data-step="3" data-anim="hold" id="tree-a-trace" role="img" aria-label="Version A: the path starts in the reports folder, follows two dots out of it and reaches config/db.properties."><path d="M270 164H578" class="trace-case vz-draw"/><path d="M270 164H578" class="trace vz-draw"/><path d="M592 164l-22-15v30z" class="vz-casef"/><circle cx="270" cy="164" r="11" class="vz-eyelet"/><text x="449" y="144" class="vz-m vz-b vz-mid">../</text><path d="M824 86.76l19.04 32.3h-38.08z" class="vz-fill"/><path d="M824 99.68v8.16" class="vz-cut"/><circle cx="824" cy="113.28" r="1.87" class="vz-cutf"/></g>
+</svg>
+        <p class="verdict" data-step="3" data-delay="2.2">Check passes. File outside the folder is read.</p>
+      </div>
+    </article>
+    <article class="version">
+      <div class="code">
+        <div class="code-bar"><span>Version B</span><span class="badge is-tests">Tests pass (july.pdf)</span></div>
+        <div class="lines is-sm" data-anim="stagger" data-stagger-anim="fade" data-stagger=".12">
+          <span class="ln"><span class="k">byte</span>[] download(String <span class="v waits" data-focus-at="2,3,4,5">name</span>) <span class="k">throws</span> IOException {</span>
+          <span class="ln to-fixed" data-focus-at="4,5">  Path file = ROOT.resolve(<span class="v waits" data-focus-at="2,3,4,5">name</span>)<span class="to-fix" data-focus-at="4,5">.normalize()</span>;</span>
+          <span class="ln">  <span class="k">if</span> (!file.startsWith(ROOT))</span>
+          <span class="ln">    <span class="k">throw new</span> SecurityException(<span class="s">"Not allowed"</span>);</span>
+          <span class="ln">  <span class="k">return</span> Files.readAllBytes(file);</span>
+          <span class="ln">}</span>
+        </div>
+      </div>
+      <div class="followed">
+<!-- 05-tree-b: Slide 5 under Version B, 856x216. Build 4. Generated: change source/tools/gen-viz.mjs, then paste. -->
+<svg id="viz-tree-b" class="vz" width="856" height="216" viewBox="0 0 856 216" role="img" aria-label="Folders for version B">
+<g class="tree" data-step="4" data-anim="fade"><text x="0" y="24" class="vz-m">/srv/app</text><path d="M10 38V58H640V76M200 58V76" class="vz-thin"/><rect x="2" y="76" width="396" height="136" class="vz-box"/><text x="20" y="110" class="vz-m vz-b">reports/</text><path d="M22 144h20.16l7.84 7.84v30.16h-28z" class="vz-paper"/><text x="62" y="173" class="vz-m">july.pdf</text><rect x="500" y="76" width="354" height="136" class="vz-box vz-dash"/><text x="520" y="110" class="vz-m vz-b">config/</text><path d="M600 144h20.16l7.84 7.84v30.16h-28z" class="vz-paper"/><text x="640" y="173" class="vz-m">db.properties</text></g>
+<g class="is-checked" data-step="4" data-anim="hold" id="tree-b-trace" role="img" aria-label="Version B: the cleaned path is stopped at the border of the reports folder."><path d="M270 164H384" class="trace-case vz-draw"/><path d="M270 164H384" class="trace vz-draw"/><circle cx="270" cy="164" r="11" class="vz-eyelet"/><rect x="386" y="70" width="24" height="146" class="vz-ground"/><path d="M390 70V216M404 70V216" class="vz-wall vz-k"/><rect x="430" y="144" width="40" height="40" class="vz-fill"/><path d="M438 164.8l8.8 8.8l15.2 -18.4" class="vz-cut"/></g>
+</svg>
+        <p class="verdict" data-step="4" data-delay="1.5">Path is cleaned first. Request is refused.</p>
+      </div>
+    </article>
+  </div>
+  <footer class="foot"><span class="tag is-ours">Our example</span><span class="tag is-background" data-step="5">Background</span><p class="source" data-step="5">MITRE CWE-22, Path Traversal [B9]</p></footer>
+  <aside class="notes">
+    <ol class="cues">
+      <li data-build="0">Explain the task. <em>Next click: Cue and 30-second timer.</em></li>
+      <li data-build="1">Start the timer and vote. <em>Next click: The unusual input appears above both panels.</em></li>
+      <li data-build="2">Show the input. <em>Next click: Version A: the path is followed out of the folder; <code>startsWith</code> line marked.</em></li>
+      <li data-build="3">Follow A. <em>Next click: Version B: <code>.normalize()</code> is highlighted, the request is refused.</em></li>
+      <li data-build="4">Follow B. <em>Next click: The name of the weakness appears.</em></li>
+      <li data-build="5">Name it. <em>Next click: next slide, “A language model writes code by choosing one likely token after another”.</em></li>
+    </ol>
+    <h4>Say</h4>
+    <p><b>[B0]</b> This function downloads a report. Users may only read files inside the reports folder. “Resolve” joins the folder and the file name. “Starts with” checks that the result is in the folder. Both versions return “july.pdf” correctly, so both pass the test.</p>
+    <p><b>[B1]</b> Which version is more secure, and why? You have thirty seconds.</p>
+    <p>Who chooses A? Who chooses B? Can somebody give me a reason?</p>
+    <p><b>[B2]</b> Let us try this input. Two dots in a path mean “go up one folder”.</p>
+    <p><b>[B3]</b> In version A, the path is: reports, then up, then config. The path still begins with the reports folder, so the check says yes. Then the operating system follows the two dots and opens a configuration file. The check runs on the wrong form of the path.</p>
+    <p><b>[B4]</b> Version B has one extra call: normalize. It removes the two dots first. Now the path is outside the reports folder, and the request is refused.</p>
+    <p><b>[B5]</b> This weakness is called path traversal. CWE is a public list of software weaknesses, and this one is number twenty-two.</p>
+    <h4>Key points</h4>
+    <p>A has more checks but misses the important one; clean the input first, then check it.</p>
+    <h4>Context</h4>
+    <p>if the application’s users can create symbolic links, <code>normalize()</code> is not enough and <code>toRealPath()</code> is needed. Neither version checks whether this user may read this report. The code is ours, not AI output.</p>
+    <h4>Ask</h4>
+    <p>“Which is more secure, and why?” Expected: some choose A because it has more checks; some notice <code>normalize</code>. If somebody finds it at once, ask them to explain what <code>..</code> does.</p>
+    <h4>Transition</h4>
+    <p>“You found this by thinking about how the input travels. How does an AI model write code like this? Let us look inside.”</p>
+    <h4>Time</h4>
+    <p>2.5 min. Clock 10:00 to 12:30.</p>
+  </aside>
+</section>

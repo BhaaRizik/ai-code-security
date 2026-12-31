@@ -1,0 +1,8 @@
+dataset,weaknesses,files_reviewed,files_total,comments_first_pass,what_the_comments_were
+Allsafe (mobile),10 types,117,123,4,null-pointer / runtime exceptions
+WebGoat (web),OWASP Top 10 types,1011,1019,1,typo
+SARD 501377,CWE-79 XSS,6,9,0,none
+SARD 156515,CWE-564 SQL injection: Hibernate,4,9,2,spelling
+STONESOUP Wireshark (C),memory CWEs,878,898,0,none
+SARD 141874,CWE-614 insecure cookie,7,11,2,spelling
+dvws-node (API),many web types,46,50,0,"none (7 on re-review, some on password fields and sanitization)"

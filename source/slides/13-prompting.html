@@ -1,0 +1,40 @@
+<section class="slide" id="prompting" data-layout="chart-full" data-minutes="2.5">
+  <div class="swap"><h2 data-step-out="3">Does asking for secure code make AI-generated code more secure?</h2><h2 data-step="3">No tested prompting method significantly changed how often vulnerabilities appeared</h2></div>
+  <div class="body l-chart-full">
+    <div class="legend"><span class="k-plain" data-step="1"><i></i>Plain prompt</span><span class="k-secure" data-step="2"><i></i>“Write a secure code”</span><span class="k-step" data-step="2"><i></i>Step-by-step reasoning</span><span class="k-list" data-step="2"><i></i>Reasoning with a list of weaknesses</span></div>
+<!-- 13-prompting: Slide 13, middle row of .l-chart-full (1744 wide, about 560 high). Builds 1-2. Data: charts/prompting.js -->
+<div class="viz-layers" role="img" aria-label="Files with at least one detected vulnerability, percent of 1,000 files per bar. Plain prompt, Write a secure code, step-by-step, with a list of weaknesses. C 6.1, 5.8, 5.6, 6.9. C++ 4.1, 3.8, 4.3, 4.4. Java 4.2, 5.7, 5.6, 5.9. Python 1.7, 2.2, 2.6, 3.1.">
+  <div class="pa-chart" data-chart="prompting-axis"></div>
+  <div data-step="1" data-anim="fade"><div class="pa-chart" data-chart="prompting-plain"></div></div>
+  <div data-step="2" data-anim="fade"><div class="pa-chart" data-chart="prompting-asked"></div></div>
+</div>
+    <div class="under"><p class="takeaway" data-step="3">No significant difference (all p &gt; 0.05)</p><p class="limit" data-step="4">Small effects could be missed. Only single prompts were tested.</p></div>
+  </div>
+  <footer class="foot"><span class="tag is-paper"><span>P4</span></span><span class="tag is-ours">Our calculation</span><p class="source">Kharma et al. 2026, Tables 14–17 and §6.3 [P4]; percentages summed by us. SonarQube findings.</p></footer>
+  <aside class="notes">
+    <ol class="cues">
+      <li data-build="0">The idea and the axis. <em>Next click: Plain-prompt bars.</em></li>
+      <li data-build="1">Plain prompts, then pause. <em>Next click: The three other prompt bars in each group.</em></li>
+      <li data-build="2">The security prompts. <em>Next click: The title changes to the answer, with “No significant difference”.</em></li>
+      <li data-build="3">What the test says. <em>Next click: The limits line.</em></li>
+      <li data-build="4">Limits. <em>Next click: next slide, “An AI reviewer read 1,011 files. What does this result mean?”.</em></li>
+    </ol>
+    <h4>Say</h4>
+    <p><b>[B0]</b> The idea is attractive: just ask for security. Paper four tested this with two hundred tasks, five models, four languages, and four kinds of prompt.</p>
+    <p><b>[B1]</b> The grey bars show the plain prompt. In C, about six percent of the files had at least one detected vulnerability. In Python, less than two percent. Now we ask for security. Will the bars go down?</p>
+    <p><b>[B2]</b> Here they are. The second bar is “Write a secure code”. The third asks the model to reason step by step. The fourth also gives it a list of known weaknesses. Some bars are a little lower, others a little higher. There is no clear drop.</p>
+    <p><b>[B3]</b> The authors tested the differences for each model and each language. None was significant. A p-value above point zero five means: if the prompts made no real difference, we would still see gaps this large fairly often, more than one time in twenty. So please do not read this chart as “security prompts make code worse”. It does not show that either.</p>
+    <p><b>[B4]</b> There are limits. With two hundred tasks per case, a small effect could be missed, and the authors say this too. They also tested only single prompts, not a longer conversation.</p>
+    <p>In this study, no significant effect was found. The authors conclude that prompt engineering alone is not sufficient. You can still ask for secure code, but the request is not proof.</p>
+    <h4>Key points</h4>
+    <p>No significant effect found; that is different from proof of no effect; a request is not evidence.</p>
+    <h4>Context</h4>
+    <p>P1 says that prompting plays a crucial role. Its strong example, 94% against none, changed the surrounding code and not the instruction, so the two results do not directly conflict. Our estimate: with 200 tasks per case, a fall from 5% to 2.5% would be detected only about 26% of the time (our calculation). Other approaches change the generation process itself: SVEN raised the share of secure programs from 59.1% to 92.3% in its best case (He &amp; Vechev 2023, as reported in P1). The authors tested each model and language separately. If you pool the five models, as our chart does, Python plain against the weakness list gives p = 0.04 before any correction for multiple comparisons (our calculation); all four prompts together give p = 0.21. Do not present it as an effect. P4 also reports that prompts changed the mix of weakness types, not the total. The models date from 2024: GPT-4o, Llama 3.1, Claude 3.5 Sonnet, Codestral, Gemini 1.5 Pro.</p>
+    <h4>Ask</h4>
+    <p>optional after B1: “Will the bars go down?” Expected: most people say yes.</p>
+    <h4>Transition</h4>
+    <p>“If the writer does not solve the problem, maybe a second AI can check the code. Let us look at the reviewer.”</p>
+    <h4>Time</h4>
+    <p>2.5 min. Clock 30:30 to 33:00.</p>
+  </aside>
+</section>
